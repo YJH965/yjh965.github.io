@@ -1,220 +1,172 @@
-
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JT 的题 · 菜王的 blog</title>
+<meta name="description" content="我的题目合集。【】中两个以空格分隔的 1 10 的数字，前面是质量，后面是难度。 校内模拟赛 普及组模拟赛、QWQ【4 1】简单构造。、最小值【4 2】拆贡献。、子段和【2 3】前缀和，哈希表。、求数组【5 ">
+<meta name="color-scheme" content="light">
+
+<link rel="canonical" href="https://vgtbk.qzz.io/post/jt-de-ti/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="菜王的 blog" href="/feed.xml">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/katex/katex.min.css">
+</head>
+<body>
+
+<header class="wrap hd">
+  <a class="logo" href="/">菜王的 blog</a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/posts/">文章</a>
+    <a href="/tags/">标签</a>
+    <a href="/archives/">归档</a>
+    <a href="/about/">关于</a>
+    <a href="/search/">搜索</a>
+    <a href="/feed.xml" class="rss">RSS 订阅</a>
+  </nav>
+</header>
+
+<main class="wrap narrow">
+  <nav class="crumbs"><a href="/posts/">← 全部文章</a></nav>
+
+  <header class="post-head">
+    <div class="post-head-top">
+      <a class="cat" href="/tags/%E6%9D%82%E7%89%A9/"><i class="dot-green"></i>杂物</a>
+      <span class="post-date">2024-04-15</span>
+    </div>
+    <h1>JT 的题</h1>
+    <div class="post-meta">
+      <span>3 分钟阅读</span>
+      <a class="tag-pill" href="/tags/%E6%9D%82%E7%89%A9/"><i class="dot-green"></i>杂物</a>
+    </div>
+  </header>
+
+  <article class="card article">
     
-<meta charset="utf-8" >
-
-<title>JT 的题 | 菜王的 blog</title>
-<meta name="description" content="菜">
-
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
-
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
-<link rel="shortcut icon" href="https://yjh965.github.io/favicon.ico?v=1771791644414">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
-<link rel="stylesheet" href="https://yjh965.github.io/styles/main.css">
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
-<script src="https://cdn.bootcss.com/highlight.js/9.12.0/highlight.min.js"></script>
-
-
-
-  </head>
-  <body>
-    <div id="app" class="main">
-      <div class="site-header-container">
-  <div class="site-header">
-    <div class="left">
-      <a href="https://yjh965.github.io">
-        <img class="avatar" src="https://yjh965.github.io/images/avatar.png?v=1771791644414" alt="" width="32px" height="32px">
-      </a>
-      <a href="https://yjh965.github.io">
-        <h1 class="site-title">菜王的 blog</h1>
-      </a>
-    </div>
-    <div class="right">
-      <transition name="fade">
-        <i class="icon" :class="{ 'icon-close-outline': menuVisible, 'icon-menu-outline': !menuVisible }" @click="menuVisible = !menuVisible"></i>
-      </transition>
-    </div>
-  </div>
-</div>
-
-<transition name="fade">
-  <div class="menu-container" style="display: none;" v-show="menuVisible">
-    <div class="menu-list">
-      
-        
-          <a href="https://YJH965.github.io" class="menu purple-link">
-            首页
-          </a>
-        
-      
-        
-          <a href="https://YJH965.github.io/tags" class="menu purple-link">
-            标签
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://www.luogu.com.cn/user/477443" class="menu" target="_blank">
-            My Luogu
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://codeforces.com/profile/YuJiahe" class="menu" target="_blank">
-            My CodeForces
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://atcoder.jp/users/YuJiahe" class="menu" target="_blank">
-            My AtCoder
-          </a>
-        
-      
-    </div>
-  </div>
-</transition>
-
-
-      <div class="content-container">
-        <div class="post-detail">
-          
-          <h2 class="post-title">JT 的题</h2>
-          <div class="post-info post-detail-info">
-            <span><i class="icon-calendar-outline"></i> 2024-04-15</span>
-            
-              <span>
-                <i class="icon-pricetags-outline"></i>
-                
-                  <a href="https://yjh965.github.io/tag/snS5DT8z2/">
-                    杂物
-                    
-                  </a>
-                
-              </span>
-            
-          </div>
-          <div class="post-content">
-            <p>我的题目合集。【】中两个以空格分隔的 1~10 的数字，前面是质量，后面是难度。</p>
-<h2 id="校内模拟赛">校内模拟赛</h2>
-<h3 id="普及组模拟赛">普及组模拟赛</h3>
+    <details class="toc" open>
+    <summary>目录</summary>
+    <ol>
+      <li class="toc-lv2"><a href="#h-1">校内模拟赛</a></li>
+      <li class="toc-lv3"><a href="#h-2">普及组模拟赛</a></li>
+      <li class="toc-lv3"><a href="#h-3">普转提模拟赛</a></li>
+      <li class="toc-lv3"><a href="#h-4">与 TianTian2008 一起出的普及组模拟赛</a></li>
+      <li class="toc-lv3"><a href="#h-5">普及组模拟赛</a></li>
+      <li class="toc-lv3"><a href="#h-6">NOIP 模拟赛</a></li>
+      <li class="toc-lv3"><a href="#h-7">NOIP 模拟赛 2</a></li>
+      <li class="toc-lv2"><a href="#h-8">公开赛</a></li>
+      <li class="toc-lv3"><a href="#h-9">FeOI Round 1</a></li>
+    </ol>
+  </details>
+    <div class="prose post-content">
+      <p>我的题目合集。【】中两个以空格分隔的 1~10 的数字，前面是质量，后面是难度。</p>
+<h2 id="h-1">校内模拟赛</h2>
+<h3 id="h-2">普及组模拟赛</h3>
 <ul>
-<li><a href="http://oiclass.com/p/3026">QWQ</a>【4 1】简单构造。</li>
-<li><a href="http://oiclass.com/p/3027">最小值</a>【4 2】拆贡献。</li>
-<li><a href="http://oiclass.com/p/3028">子段和</a>【2 3】前缀和，哈希表。</li>
-<li><a href="http://oiclass.com/p/3029">求数组</a>【5 3】数学推理 / 二分。</li>
+<li><a href="http://oiclass.com/p/3026" target="_blank" rel="noopener">QWQ</a>【4 1】简单构造。</li>
+<li><a href="http://oiclass.com/p/3027" target="_blank" rel="noopener">最小值</a>【4 2】拆贡献。</li>
+<li><a href="http://oiclass.com/p/3028" target="_blank" rel="noopener">子段和</a>【2 3】前缀和，哈希表。</li>
+<li><a href="http://oiclass.com/p/3029" target="_blank" rel="noopener">求数组</a>【5 3】数学推理 / 二分。</li>
 </ul>
-<h3 id="普转提模拟赛">普转提模拟赛</h3>
+<h3 id="h-3">普转提模拟赛</h3>
 <ul>
-<li><a href="http://oiclass.com/p/3058">K Sum</a>【4 2】简单推柿子。</li>
-<li><a href="http://oiclass.com/p/3059">Sum of Good Numbers</a>【5 3】拆贡献，递推 / 快速幂。</li>
-<li><a href="http://oiclass.com/p/3060">Single Source Shortest Path</a>【5 3】断环成链，简单 dp。</li>
-<li><a href="http://oiclass.com/p/3061">Dancing Line</a>【5 4】诈骗题意，简单背包。</li>
+<li><a href="http://oiclass.com/p/3058" target="_blank" rel="noopener">K Sum</a>【4 2】简单推柿子。</li>
+<li><a href="http://oiclass.com/p/3059" target="_blank" rel="noopener">Sum of Good Numbers</a>【5 3】拆贡献，递推 / 快速幂。</li>
+<li><a href="http://oiclass.com/p/3060" target="_blank" rel="noopener">Single Source Shortest Path</a>【5 3】断环成链，简单 dp。</li>
+<li><a href="http://oiclass.com/p/3061" target="_blank" rel="noopener">Dancing Line</a>【5 4】诈骗题意，简单背包。</li>
 </ul>
 <p>这两场都挺唐的。</p>
-<h3 id="与-tiantian2008-一起出的普及组模拟赛">与 TianTian2008 一起出的普及组模拟赛</h3>
+<h3 id="h-4">与 TianTian2008 一起出的普及组模拟赛</h3>
 <p>这是 T3，T4。还有，这场比较超纲了。</p>
 <ul>
-<li><a href="http://oiclass.com/d/puji/p/A0015">操作（operation）</a>【7 5】小清新线段树，有 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>O</mi><mo>(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathdefault">n</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault">n</span><span class="mclose">)</span></span></span></span> 版本。</li>
-<li><a href="http://oiclass.com/d/puji/p/A0016">燃烧（burn）</a>【5 5】拆贡献 / 树形 dp。</li>
+<li><a href="http://oiclass.com/d/puji/p/A0015" target="_blank" rel="noopener">操作（operation）</a>【7 5】小清新线段树，有 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> 版本。</li>
+<li><a href="http://oiclass.com/d/puji/p/A0016" target="_blank" rel="noopener">燃烧（burn）</a>【5 5】拆贡献 / 树形 dp。</li>
 </ul>
-<h3 id="普及组模拟赛-2">普及组模拟赛</h3>
+<h3 id="h-5">普及组模拟赛</h3>
 <ul>
-<li><a href="http://oiclass.com/d/puji/p/863">水题</a>【6 2】小分讨，CF-style。</li>
-<li><a href="http://oiclass.com/d/puji/p/864">烂题</a>【4 2】有些诈骗的题。</li>
-<li><a href="http://oiclass.com/d/puji/p/865">典题</a>【7 4】小分讨 + 构造 + 诈骗，CF-style。</li>
+<li><a href="http://oiclass.com/d/puji/p/863" target="_blank" rel="noopener">水题</a>【6 2】小分讨，CF-style。</li>
+<li><a href="http://oiclass.com/d/puji/p/864" target="_blank" rel="noopener">烂题</a>【4 2】有些诈骗的题。</li>
+<li><a href="http://oiclass.com/d/puji/p/865" target="_blank" rel="noopener">典题</a>【7 4】小分讨 + 构造 + 诈骗，CF-style。</li>
 </ul>
-<p>T4 搬了 AT_arc158_c 的 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>O</mi><mo>(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>v</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">O(n \log v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathdefault">n</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault" style="margin-right:0.03588em;">v</span><span class="mclose">)</span></span></span></span> 加强版。</p>
+<p>T4 搬了 AT_arc158_c 的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log v)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mclose">)</span></span></span></span> 加强版。</p>
 <p>这场出（组）难了，且题目风格比较 CF。</p>
-<h3 id="noip-模拟赛">NOIP 模拟赛</h3>
+<h3 id="h-6">NOIP 模拟赛</h3>
 <ul>
-<li><a href="http://oiclass.com/d/tigao/p/821">Triple</a>【5 3】其实是 <a href="https://fjzzq2002.github.io/cpideas/">CP Ideas</a> 随的 idea 里面翻出来的。小清新扫描线，BIT 简单维护就行了。</li>
-<li><a href="http://oiclass.com/d/tigao/p/822">Traversal</a>【6 6】有点大的分讨 + counting，个人挺喜欢的。赛时 @LC_535 打表过了，难过。有一个 case 后来在 bijective proof problems 里面发现了。</li>
-<li><a href="http://oiclass.com/d/tigao/p/823">DESTRUCTION 3,2,1</a>【8 9】大分讨构造题。后来发现撞了<a href="https://qoj.ac/contest/530/problem/864">这个</a>。好像是一场 ptz camp 里的压轴题？那我可太有实力了吧。要是没撞就好了，愤怒。@LC_535 顺便把这个题也打表过了，有点强。</li>
+<li><a href="http://oiclass.com/d/tigao/p/821" target="_blank" rel="noopener">Triple</a>【5 3】其实是 <a href="https://fjzzq2002.github.io/cpideas/" target="_blank" rel="noopener">CP Ideas</a> 随的 idea 里面翻出来的。小清新扫描线，BIT 简单维护就行了。</li>
+<li><a href="http://oiclass.com/d/tigao/p/822" target="_blank" rel="noopener">Traversal</a>【6 6】有点大的分讨 + counting，个人挺喜欢的。赛时 @LC_535 打表过了，难过。有一个 case 后来在 bijective proof problems 里面发现了。</li>
+<li><a href="http://oiclass.com/d/tigao/p/823" target="_blank" rel="noopener">DESTRUCTION 3,2,1</a>【8 9】大分讨构造题。后来发现撞了<a href="https://qoj.ac/contest/530/problem/864" target="_blank" rel="noopener">这个</a>。好像是一场 ptz camp 里的压轴题？那我可太有实力了吧。要是没撞就好了，愤怒。@LC_535 顺便把这个题也打表过了，有点强。</li>
 </ul>
-<p>T4 搬了<a href="https://codeforces.com/gym/102412/problem/J">这个</a>。值得一提的是，T3 和 T4 后来都被 PJudge 搬了。感觉自己非常有眼光。</p>
+<p>T4 搬了<a href="https://codeforces.com/gym/102412/problem/J" target="_blank" rel="noopener">这个</a>。值得一提的是，T3 和 T4 后来都被 PJudge 搬了。感觉自己非常有眼光。</p>
 <p>这场也出（组）难了。感觉有些题浪费了，反倒没有起到模拟效果。</p>
-<h3 id="noip-模拟赛-2">NOIP 模拟赛 2</h3>
+<h3 id="h-7">NOIP 模拟赛 2</h3>
 <ul>
-<li><a href="https://oiclass.com/d/tigao/p/1176">114514</a>【6 3】比较简单的 dsu + 乘法原理。</li>
-<li><a href="https://oiclass.com/d/tigao/p/1179">终末螺旋</a>【7 8】异或哈希 + ds 维护。是<a href="https://codeforces.com/problemset/problem/1914/G2">这个</a>的带修版。</li>
+<li><a href="https://oiclass.com/d/tigao/p/1176" target="_blank" rel="noopener">114514</a>【6 3】比较简单的 dsu + 乘法原理。</li>
+<li><a href="https://oiclass.com/d/tigao/p/1179" target="_blank" rel="noopener">终末螺旋</a>【7 8】异或哈希 + ds 维护。是<a href="https://codeforces.com/problemset/problem/1914/G2" target="_blank" rel="noopener">这个</a>的带修版。</li>
 </ul>
 <p>T2 T3 搬了神秘来源的题。</p>
-<h2 id="公开赛">公开赛</h2>
-<h3 id="feoi-round-1">FeOI Round 1</h3>
+<h2 id="h-8">公开赛</h2>
+<h3 id="h-9">FeOI Round 1</h3>
 <ul>
 <li>
-<p><a href="https://www.luogu.com.cn/problem/P10887">再演</a>【8 6】小清新交互题。</p>
+<p><a href="https://www.luogu.com.cn/problem/P10887" target="_blank" rel="noopener">再演</a>【8 6】小清新交互题。</p>
 </li>
 <li>
-<p><a href="https://www.luogu.com.cn/problem/P10888">醒餞の鳥 (feat. Feryquitous)</a>【8 8】根号分治 + 小 trick 题。可惜场上一堆 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>O</mi><mo>(</mo><mi>n</mi><mi>m</mi><msqrt><mrow><mi>n</mi><mi>m</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mi>m</mi></mrow></msqrt><mo>)</mo></mrow><annotation encoding="application/x-tex">O(nm \sqrt{nm \log nm})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.085em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathdefault">n</span><span class="mord mathdefault">m</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.835em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathdefault">n</span><span class="mord mathdefault">m</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="mord mathdefault">n</span><span class="mord mathdefault">m</span></span></span><span style="top:-2.795em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg width='400em' height='1.08em' viewBox='0 0 400000 1080' preserveAspectRatio='xMinYMin slice'><path d='M95,702c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,
--10,-9.5,-14c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54c44.2,-33.3,65.8,
--50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10s173,378,173,378c0.7,0,
-35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429c69,-144,104.5,-217.7,106.5,
--221c5.3,-9.3,12,-14,20,-14H400000v40H845.2724s-225.272,467,-225.272,467
-s-235,486,-235,486c-2.7,4.7,-9,7,-19,7c-6,0,-10,-1,-12,-3s-194,-422,-194,-422
-s-65,47,-65,47z M834 80H400000v40H845z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.20500000000000007em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 草过去了。被 A_zjzj 给了好评，开心。</p>
+<p><a href="https://www.luogu.com.cn/problem/P10888" target="_blank" rel="noopener">醒餞の鳥 (feat. Feryquitous)</a>【8 8】根号分治 + 小 trick 题。可惜场上一堆 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>m</mi><msqrt><mrow><mi>n</mi><mi>m</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mi>m</mi></mrow></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(nm \sqrt{nm \log nm})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.085em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">nm</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.835em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">nm</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">nm</span></span></span><span style="top:-2.795em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.205em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 草过去了。被 A_zjzj 给了好评，开心。</p>
 </li>
 </ul>
 
-          </div>
-        </div>
+    </div>
+  </article>
 
-        
-          <div class="next-post">
-            <a class="purple-link" href="https://yjh965.github.io/post/bijective-proof-xuan-zuo/">
-              <h3 class="post-title">
-                下一篇：Bijective Proof 选做
-              </h3>
-            </a>
-          </div>
-          
-      </div>
+  <nav class="post-nav" aria-label="上下篇">
+    <a class="card nav-card nav-prev" href="/post/bijective-proof-xuan-zuo/"><span class="nav-dir">← 上一篇</span><span class="nav-title">Bijective Proof 选做</span></a>
+    <a class="card nav-card nav-next" href="/post/arc176c-max-permutation-ti-jie/"><span class="nav-dir">下一篇 →</span><span class="nav-title">[ARC176C] Max Permutation 题解</span></a>
+  </nav>
+</main>
 
-      
+<footer class="wrap ft">
+  <span>© 2026 菜王的 blog · 写给未来的自己</span>
+  <span><a href="/feed.xml">RSS</a> &nbsp;·&nbsp; <a href="https://github.com/YJH965" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
 
-      <div class="site-footer">
-  <div class="slogan">菜</div>
-  <div class="social-container">
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
+<!-- 桌宠入口（预留挂载点，可整块删掉） -->
+<div class="pet-slot" id="pet-slot" aria-label="桌宠入口">
+  <div class="pet-mount" id="pet-mount">
+    <div class="pet-ph" id="petPh" title="桌宠占位，点我试试">
+      <span class="pet-bubble" id="petBubble">以后这里会住一只桌宠……</span>
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="109" rx="30" ry="4" fill="#3c2d14" opacity=".08"/>
+        <path d="M31 54 L25 30 L47 40 Z" fill="#f2d9b8"/>
+        <path d="M89 54 L95 30 L73 40 Z" fill="#f2d9b8"/>
+        <path d="M34 50 L31 37 L43 42 Z" fill="#f3b99a"/>
+        <path d="M86 50 L89 37 L77 42 Z" fill="#f3b99a"/>
+        <ellipse cx="60" cy="78" rx="37" ry="31" fill="#f2d9b8"/>
+        <ellipse cx="60" cy="90" rx="23" ry="17" fill="#fdf4e6"/>
+        <circle cx="47" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="73" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="48.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <circle cx="74.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <path d="M56.5 76.5 Q 60 80 63.5 76.5" fill="none" stroke="#3d3327" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="39" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="81" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="48" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+        <ellipse cx="72" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+      </svg>
+    </div>
   </div>
-  Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a> | <a class="rss" href="https://yjh965.github.io/atom.xml" target="_blank">RSS</a>
 </div>
 
-
-    </div>
-    <script type="application/javascript">
-
-hljs.initHighlightingOnLoad()
-
-var app = new Vue({
-  el: '#app',
-  data: {
-    menuVisible: false,
-  },
-})
-
-</script>
-
-
-
-
-  </body>
+<script src="/js/main.js" defer></script>
+</body>
 </html>

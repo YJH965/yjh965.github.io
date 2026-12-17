@@ -1,365 +1,306 @@
-
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可持久化数据结构学习笔记 · 菜王的 blog</title>
+<meta name="description" content="可持久化 Trie 前置知识：Trie。 设 tr i, c 为节点 i 边权为 c 的边指向的节点，插入一个字符串 s 的具体方式如下： 1. 设当前可持久化 Trie 的最新根节点为 u1 ，新建一个节点 u2 ，设 i">
+<meta name="color-scheme" content="light">
+
+<link rel="canonical" href="https://vgtbk.qzz.io/post/ke-chi-jiu-hua-shu-ju-jie-gou-xue-xi-bi-ji/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="菜王的 blog" href="/feed.xml">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/katex/katex.min.css">
+</head>
+<body>
+
+<header class="wrap hd">
+  <a class="logo" href="/">菜王的 blog</a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/posts/">文章</a>
+    <a href="/tags/">标签</a>
+    <a href="/archives/">归档</a>
+    <a href="/about/">关于</a>
+    <a href="/search/">搜索</a>
+    <a href="/feed.xml" class="rss">RSS 订阅</a>
+  </nav>
+</header>
+
+<main class="wrap narrow">
+  <nav class="crumbs"><a href="/posts/">← 全部文章</a></nav>
+
+  <header class="post-head">
+    <div class="post-head-top">
+      <a class="cat" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><i class="dot-blue"></i>学习笔记</a>
+      <span class="post-date">2023-04-16</span>
+    </div>
+    <h1>可持久化数据结构学习笔记</h1>
+    <div class="post-meta">
+      <span>2 分钟阅读</span>
+      <a class="tag-pill" href="/tags/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"><i class="dot-blue"></i>学习笔记</a>
+    </div>
+  </header>
+
+  <article class="card article">
     
-<meta charset="utf-8" >
-
-<title>可持久化数据结构学习笔记 | 菜王的 blog</title>
-<meta name="description" content="菜">
-
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
-
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
-<link rel="shortcut icon" href="https://yjh965.github.io/favicon.ico?v=1771791644414">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
-<link rel="stylesheet" href="https://yjh965.github.io/styles/main.css">
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
-<script src="https://cdn.bootcss.com/highlight.js/9.12.0/highlight.min.js"></script>
-
-
-
-  </head>
-  <body>
-    <div id="app" class="main">
-      <div class="site-header-container">
-  <div class="site-header">
-    <div class="left">
-      <a href="https://yjh965.github.io">
-        <img class="avatar" src="https://yjh965.github.io/images/avatar.png?v=1771791644414" alt="" width="32px" height="32px">
-      </a>
-      <a href="https://yjh965.github.io">
-        <h1 class="site-title">菜王的 blog</h1>
-      </a>
-    </div>
-    <div class="right">
-      <transition name="fade">
-        <i class="icon" :class="{ 'icon-close-outline': menuVisible, 'icon-menu-outline': !menuVisible }" @click="menuVisible = !menuVisible"></i>
-      </transition>
-    </div>
-  </div>
-</div>
-
-<transition name="fade">
-  <div class="menu-container" style="display: none;" v-show="menuVisible">
-    <div class="menu-list">
-      
-        
-          <a href="https://YJH965.github.io" class="menu purple-link">
-            首页
-          </a>
-        
-      
-        
-          <a href="https://YJH965.github.io/tags" class="menu purple-link">
-            标签
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://www.luogu.com.cn/user/477443" class="menu" target="_blank">
-            My Luogu
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://codeforces.com/profile/YuJiahe" class="menu" target="_blank">
-            My CodeForces
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://atcoder.jp/users/YuJiahe" class="menu" target="_blank">
-            My AtCoder
-          </a>
-        
-      
-    </div>
-  </div>
-</transition>
-
-
-      <div class="content-container">
-        <div class="post-detail">
-          
-          <h2 class="post-title">可持久化数据结构学习笔记</h2>
-          <div class="post-info post-detail-info">
-            <span><i class="icon-calendar-outline"></i> 2023-04-16</span>
-            
-              <span>
-                <i class="icon-pricetags-outline"></i>
-                
-                  <a href="https://yjh965.github.io/tag/FOcb_P3jId/">
-                    学习笔记
-                    
-                  </a>
-                
-              </span>
-            
-          </div>
-          <div class="post-content">
-            <h1 id="可持久化-trie">可持久化 Trie</h1>
+    <details class="toc" open>
+    <summary>目录</summary>
+    <ol>
+      <li class="toc-lv2"><a href="#h-2">例题</a></li>
+      <li class="toc-lv2"><a href="#h-4">可持久化并查集</a></li>
+      <li class="toc-lv2"><a href="#h-5">例题</a></li>
+    </ol>
+  </details>
+    <div class="prose post-content">
+      <h1 id="h-1">可持久化 Trie</h1>
 <p>前置知识：Trie。</p>
-<p>设 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>t</mi><msub><mi>r</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">tr_{i, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9011879999999999em;vertical-align:-0.286108em;"></span><span class="mord mathdefault">t</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.311664em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span> 为节点 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathdefault">i</span></span></span></span> 边权为 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">c</span></span></span></span> 的边指向的节点，插入一个字符串 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">s</span></span></span></span> 的具体方式如下：</p>
+<p>设 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msub><mi>r</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">tr_{i, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">i</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> 为节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 边权为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> 的边指向的节点，插入一个字符串 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> 的具体方式如下：</p>
 <ol>
-<li>设当前可持久化 Trie 的最新根节点为 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>u</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">u1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord mathdefault">u</span><span class="mord">1</span></span></span></span>，新建一个节点 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>u</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">u2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord mathdefault">u</span><span class="mord">2</span></span></span></span>，设 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathdefault">i</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span>。</li>
-<li>若 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>u</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">u1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord mathdefault">u</span><span class="mord">1</span></span></span></span> 不为空节点，对于每一个 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">c</span></span></span></span> 令 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>2</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub><mo>=</mo><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>1</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">tr_{u2, c} = tr_{u1, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9011879999999999em;vertical-align:-0.286108em;"></span><span class="mord mathdefault">t</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">u</span><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.9011879999999999em;vertical-align:-0.286108em;"></span><span class="mord mathdefault">t</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">u</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>。</li>
-<li>新建一个节点 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.61508em;vertical-align:0em;"></span><span class="mord mathdefault">t</span></span></span></span>，令 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>2</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">tr_{u2, c} = t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9011879999999999em;vertical-align:-0.286108em;"></span><span class="mord mathdefault">t</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">u</span><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.61508em;vertical-align:0em;"></span><span class="mord mathdefault">t</span></span></span></span>。</li>
-<li>令 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>u</mi><mn>1</mn><mo>=</mo><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>1</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u1 = tr_{u1, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord mathdefault">u</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.9011879999999999em;vertical-align:-0.286108em;"></span><span class="mord mathdefault">t</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">u</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>，<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>u</mi><mn>2</mn><mo>=</mo><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>2</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u2 = tr_{u2, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord mathdefault">u</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.9011879999999999em;vertical-align:-0.286108em;"></span><span class="mord mathdefault">t</span><span class="mord"><span class="mord mathdefault" style="margin-right:0.02778em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.301108em;"><span style="top:-2.5500000000000003em;margin-left:-0.02778em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathdefault mtight">u</span><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mathdefault mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.286108em;"><span></span></span></span></span></span></span></span></span></span>，<span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi><mo>=</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i = i + 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathdefault">i</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.74285em;vertical-align:-0.08333em;"></span><span class="mord mathdefault">i</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span>。</li>
-<li>重复操作 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mn>2</mn><mo>∼</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2 \sim 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">4</span></span></span></span> 直到 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi><mo>&gt;</mo><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">i &gt; |s|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69862em;vertical-align:-0.0391em;"></span><span class="mord mathdefault">i</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathdefault">s</span><span class="mord">∣</span></span></span></span>。</li>
+<li>设当前可持久化 Trie 的最新根节点为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">u1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord mathnormal">u</span><span class="mord">1</span></span></span></span>，新建一个节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">u2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord mathnormal">u</span><span class="mord">2</span></span></span></span>，设 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i = 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。</li>
+<li>若 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">u1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord mathnormal">u</span><span class="mord">1</span></span></span></span> 不为空节点，对于每一个 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> 令 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>2</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub><mo>=</mo><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>1</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">tr_{u2, c} = tr_{u1, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>。</li>
+<li>新建一个节点 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>，令 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>2</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">tr_{u2, c} = t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>。</li>
+<li>令 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mn>1</mn><mo>=</mo><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>1</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u1 = tr_{u1, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord mathnormal">u</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="mord mtight">1</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mn>2</mn><mo>=</mo><mi>t</mi><msub><mi>r</mi><mrow><mi>u</mi><mn>2</mn><mo separator="true">,</mo><mi>c</mi></mrow></msub></mrow><annotation encoding="application/x-tex">u2 = tr_{u2, c}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord mathnormal">u</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9012em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">u</span><span class="mord mtight">2</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>，<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i = i + 1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。</li>
+<li>重复操作 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>∼</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2 \sim 4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span> 直到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>&gt;</mo><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">i &gt; |s|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6986em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">s</span><span class="mord">∣</span></span></span></span>。</li>
 </ol>
 <p>下面演示了一棵可持久化 Trie 顺序插入 <code>cat</code>、<code>rat</code>、<code>cab</code>、<code>fry</code> 后的形态。</p>
-<figure data-type="image" tabindex="1"><img src="https://cdn.luogu.com.cn/upload/image_hosting/0zag0vhn.png" alt="" loading="lazy"></figure>
-<figure data-type="image" tabindex="2"><img src="https://cdn.luogu.com.cn/upload/image_hosting/7r24tic7.png" alt="" loading="lazy"></figure>
-<figure data-type="image" tabindex="3"><img src="https://cdn.luogu.com.cn/upload/image_hosting/onycg7yn.png" alt="" loading="lazy"></figure>
-<figure data-type="image" tabindex="4"><img src="https://cdn.luogu.com.cn/upload/image_hosting/rzz23rss.png" alt="" loading="lazy"></figure>
-<p>我们可以发现，从第 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathdefault">i</span></span></span></span> 次插入的根节点遍历，可以得到前 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathdefault">i</span></span></span></span> 次插入所得到的 Trie。</p>
-<p>设字符集大小为 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathdefault" style="margin-right:0.01968em;">l</span></span></span></span>，字符串为 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">s</span></span></span></span>，单次插入时间复杂度为 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>O</mi><mo>(</mo><mi>l</mi><mo>×</mo><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">O(l \times |s|)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathdefault" style="margin-right:0.01968em;">l</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathdefault">s</span><span class="mord">∣</span><span class="mclose">)</span></span></span></span>，单次插入会新建 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|s|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathdefault">s</span><span class="mord">∣</span></span></span></span> 个节点。</p>
-<h2 id="例题">例题</h2>
-<p><a href="https://www.luogu.com.cn/problem/P4735">最大异或和</a></p>
-<p><a href="https://www.luogu.com.cn/problem/P5283">[十二省联考 2019] 异或粽子</a></p>
-<p><a href="https://www.luogu.com.cn/problem/P5795">[THUSC2015] 异或运算</a></p>
-<h1 id="可持久化线段树">可持久化线段树</h1>
+<p><img src="/post-images/ext/cdn.luogu.com.cn/0zag0vhn.png" alt="" loading="lazy" decoding="async"></p>
+<p><img src="/post-images/ext/cdn.luogu.com.cn/7r24tic7.png" alt="" loading="lazy" decoding="async"></p>
+<p><img src="/post-images/ext/cdn.luogu.com.cn/onycg7yn.png" alt="" loading="lazy" decoding="async"></p>
+<p><img src="/post-images/ext/cdn.luogu.com.cn/rzz23rss.png" alt="" loading="lazy" decoding="async"></p>
+<p>我们可以发现，从第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 次插入的根节点遍历，可以得到前 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 次插入所得到的 Trie。</p>
+<p>设字符集大小为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span></span></span></span>，字符串为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span>，单次插入时间复杂度为 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>l</mi><mo>×</mo><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(l \times |s|)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">s</span><span class="mord">∣</span><span class="mclose">)</span></span></span></span>，单次插入会新建 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|s|</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">s</span><span class="mord">∣</span></span></span></span> 个节点。</p>
+<h2 id="h-2">例题</h2>
+<p><a href="https://www.luogu.com.cn/problem/P4735" target="_blank" rel="noopener">最大异或和</a></p>
+<p><a href="https://www.luogu.com.cn/problem/P5283" target="_blank" rel="noopener">[十二省联考 2019] 异或粽子</a></p>
+<p><a href="https://www.luogu.com.cn/problem/P5795" target="_blank" rel="noopener">[THUSC2015] 异或运算</a></p>
+<h1 id="h-3">可持久化线段树</h1>
 <p>前置知识：线段树。</p>
 <p>根据可持久化 Trie 的思想，我们可以用类似的方法实现可持久化线段树。</p>
 <p>下面是一颗可持久化线段树修改一次后的形态。</p>
-<figure data-type="image" tabindex="5"><img src="https://cdn.luogu.com.cn/upload/image_hosting/3jyx8rjo.png" alt="" loading="lazy"></figure>
-<figure data-type="image" tabindex="6"><img src="https://cdn.luogu.com.cn/upload/image_hosting/xdp1wykl.png" alt="" loading="lazy"></figure>
-<p>与可持久化 Trie 一样，从第 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathdefault">i</span></span></span></span> 次插入的根节点遍历，可以得到前 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.65952em;vertical-align:0em;"></span><span class="mord mathdefault">i</span></span></span></span> 次插入后的线段树。</p>
-<p><a href="https://www.luogu.com.cn/problem/P3919">模板题一</a>代码：</p>
-<pre><code class="language-cpp">#include &lt;algorithm&gt;
-#include &lt;cstdio&gt;
-int cnt = 0, rt[1000001];
-struct node{
-	int l, r, v;
-}tr[30000001];
-void update(int u1, int &amp;u2, int l, int r, int p, int x){
-	if (!u2) u2 = ++ cnt;
-	if (l == r){
+<p><img src="/post-images/ext/cdn.luogu.com.cn/3jyx8rjo.png" alt="" loading="lazy" decoding="async"></p>
+<p><img src="/post-images/ext/cdn.luogu.com.cn/xdp1wykl.png" alt="" loading="lazy" decoding="async"></p>
+<p>与可持久化 Trie 一样，从第 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 次插入的根节点遍历，可以得到前 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> 次插入后的线段树。</p>
+<p><a href="https://www.luogu.com.cn/problem/P3919" target="_blank" rel="noopener">模板题一</a>代码：</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre class="code-pre"><code class="hljs"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-type">int</span> cnt = <span class="hljs-number">0</span>, rt[<span class="hljs-number">1000001</span>];
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>{
+	<span class="hljs-type">int</span> l, r, v;
+}tr[<span class="hljs-number">30000001</span>];
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> u1, <span class="hljs-type">int</span> &amp;u2, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> p, <span class="hljs-type">int</span> x)</span></span>{
+	<span class="hljs-keyword">if</span> (!u2) u2 = ++ cnt;
+	<span class="hljs-keyword">if</span> (l == r){
 		tr[u2].v = x;
-		return;
+		<span class="hljs-keyword">return</span>;
 	}
-	int mid = l + r &gt;&gt; 1;
-	if (p &lt;= mid) tr[u2].r = tr[u1].r, update(tr[u1].l, tr[u2].l, l, mid, p, x);
-	else tr[u2].l = tr[u1].l, update(tr[u1].r, tr[u2].r, mid + 1, r, p, x);
-} // 在 u1 为根的版本基础上修改
-int query(int u, int l, int r, int p){
-	if (!u) return 0;
-	if (l == r) return tr[u].v;
-	int mid = l + r &gt;&gt; 1;
-	if (p &lt;= mid) return query(tr[u].l, l, mid, p);
-	return query(tr[u].r, mid + 1, r, p);
-} // 查询
+	<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">if</span> (p &lt;= mid) tr[u2].r = tr[u1].r, <span class="hljs-built_in">update</span>(tr[u1].l, tr[u2].l, l, mid, p, x);
+	<span class="hljs-keyword">else</span> tr[u2].l = tr[u1].l, <span class="hljs-built_in">update</span>(tr[u1].r, tr[u2].r, mid + <span class="hljs-number">1</span>, r, p, x);
+} <span class="hljs-comment">// 在 u1 为根的版本基础上修改</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> p)</span></span>{
+	<span class="hljs-keyword">if</span> (!u) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">if</span> (l == r) <span class="hljs-keyword">return</span> tr[u].v;
+	<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">if</span> (p &lt;= mid) <span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(tr[u].l, l, mid, p);
+	<span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(tr[u].r, mid + <span class="hljs-number">1</span>, r, p);
+} <span class="hljs-comment">// 查询</span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m, a[1000001], bb, op, p, x;
-void build(int &amp;u, int l, int r){
-	if (!u) u = ++ cnt;
-	if (l == r){
+<span class="hljs-type">int</span> n, m, a[<span class="hljs-number">1000001</span>], bb, op, p, x;
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> &amp;u, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span></span>{
+	<span class="hljs-keyword">if</span> (!u) u = ++ cnt;
+	<span class="hljs-keyword">if</span> (l == r){
 		tr[u].v = a[l];
-		return;
+		<span class="hljs-keyword">return</span>;
 	}
-	int mid = l + r &gt;&gt; 1;
-	build(tr[u].l, l, mid), build(tr[u].r, mid + 1, r);
-} // 建树
-int main(){
-	scanf(&quot;%d%d&quot;, &amp;n, &amp;m);
-	for (int i = 1;i &lt;= n;i ++) scanf(&quot;%d&quot;, &amp;a[i]);
-	build(rt[0], 1, n);
-	for (int i = 1;i &lt;= m;i ++){
-		scanf(&quot;%d%d%d&quot;, &amp;bb, &amp;op, &amp;p);
-		if (op == 1) scanf(&quot;%d&quot;, &amp;x), update(rt[bb], rt[i], 1, n, p, x);
-		else rt[i] = rt[bb], printf(&quot;%d\n&quot;, query(rt[i], 1, n, p));
+	<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+	<span class="hljs-built_in">build</span>(tr[u].l, l, mid), <span class="hljs-built_in">build</span>(tr[u].r, mid + <span class="hljs-number">1</span>, r);
+} <span class="hljs-comment">// 建树</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i ++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
+	<span class="hljs-built_in">build</span>(rt[<span class="hljs-number">0</span>], <span class="hljs-number">1</span>, n);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= m;i ++){
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;bb, &amp;op, &amp;p);
+		<span class="hljs-keyword">if</span> (op == <span class="hljs-number">1</span>) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;x), <span class="hljs-built_in">update</span>(rt[bb], rt[i], <span class="hljs-number">1</span>, n, p, x);
+		<span class="hljs-keyword">else</span> rt[i] = rt[bb], <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, <span class="hljs-built_in">query</span>(rt[i], <span class="hljs-number">1</span>, n, p));
 	}
 }
-</code></pre>
-<p><a href="https://www.luogu.com.cn/problem/P3834">模板题二</a>代码：</p>
-<pre><code class="language-cpp">#include &lt;algorithm&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdio&gt;
+</code></pre></div>
+<p><a href="https://www.luogu.com.cn/problem/P3834" target="_blank" rel="noopener">模板题二</a>代码：</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre class="code-pre"><code class="hljs"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int cnt, rt[500001];
-struct node{
-	int l, r, sum;
-}tr[10000001];
-int build(int l, int r){
-	int o = ++ cnt;
-	tr[o].sum = 0;
-	if (l &lt; r){
-		int mid = l + r &gt;&gt; 1;
-		tr[o].l = build(l, mid);
-		tr[o].r = build(mid + 1, r);
+<span class="hljs-type">int</span> cnt, rt[<span class="hljs-number">500001</span>];
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>{
+	<span class="hljs-type">int</span> l, r, sum;
+}tr[<span class="hljs-number">10000001</span>];
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r)</span></span>{
+	<span class="hljs-type">int</span> o = ++ cnt;
+	tr[o].sum = <span class="hljs-number">0</span>;
+	<span class="hljs-keyword">if</span> (l &lt; r){
+		<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+		tr[o].l = <span class="hljs-built_in">build</span>(l, mid);
+		tr[o].r = <span class="hljs-built_in">build</span>(mid + <span class="hljs-number">1</span>, r);
 	}
-	return o;
-} // 建树
-int insert(int u, int l, int r, int x){
-	int o = ++ cnt;
+	<span class="hljs-keyword">return</span> o;
+} <span class="hljs-comment">// 建树</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">insert</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> x)</span></span>{
+	<span class="hljs-type">int</span> o = ++ cnt;
 	tr[o] = tr[u], tr[o].sum ++;
-	if (l &gt;= r) return o;
-	int mid = l + r &gt;&gt; 1;
-	if (x &lt;= mid) tr[o].l = insert(tr[u].l, l, mid, x);
-	else tr[o].r = insert(tr[u].r, mid + 1, r, x);
-	return o;
-} // 修改
-int query(int L, int R, int l, int r, int x){
-	if (l &gt;= r) return l;
-	int mid = l + r &gt;&gt; 1, ch = tr[tr[R].l].sum - tr[tr[L].l].sum;
-	if (x &lt;= ch) return query(tr[L].l, tr[R].l, l, mid, x);
-	return query(tr[L].r, tr[R].r, mid + 1, r, x - ch);
-} // 查询
-int n, m, len, a[500001], b[500001], ll, rr, x;
-int main(){
-	scanf(&quot;%d%d&quot;, &amp;n, &amp;m);
-	for (int i = 1;i &lt;= n;i ++) scanf(&quot;%d&quot;, &amp;a[i]);
-	memcpy(b, a, sizeof(a));
-	sort(b + 1, b + n + 1);
-	len = unique(b + 1, b + n + 1) - b - 1;
-	rt[0] = build(1, len);
-	for (int i = 1;i &lt;= n;i ++) rt[i] = insert(rt[i - 1], 1, len, lower_bound(b + 1, b + len + 1, a[i]) - b);
-	while (m --){
-		scanf(&quot;%d%d%d&quot;, &amp;ll, &amp;rr, &amp;x);
-		printf(&quot;%d\n&quot;, b[query(rt[ll - 1], rt[rr], 1, len, x)]);
+	<span class="hljs-keyword">if</span> (l &gt;= r) <span class="hljs-keyword">return</span> o;
+	<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+	<span class="hljs-keyword">if</span> (x &lt;= mid) tr[o].l = <span class="hljs-built_in">insert</span>(tr[u].l, l, mid, x);
+	<span class="hljs-keyword">else</span> tr[o].r = <span class="hljs-built_in">insert</span>(tr[u].r, mid + <span class="hljs-number">1</span>, r, x);
+	<span class="hljs-keyword">return</span> o;
+} <span class="hljs-comment">// 修改</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> L, <span class="hljs-type">int</span> R, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> x)</span></span>{
+	<span class="hljs-keyword">if</span> (l &gt;= r) <span class="hljs-keyword">return</span> l;
+	<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>, ch = tr[tr[R].l].sum - tr[tr[L].l].sum;
+	<span class="hljs-keyword">if</span> (x &lt;= ch) <span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(tr[L].l, tr[R].l, l, mid, x);
+	<span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(tr[L].r, tr[R].r, mid + <span class="hljs-number">1</span>, r, x - ch);
+} <span class="hljs-comment">// 查询</span>
+<span class="hljs-type">int</span> n, m, len, a[<span class="hljs-number">500001</span>], b[<span class="hljs-number">500001</span>], ll, rr, x;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i ++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a[i]);
+	<span class="hljs-built_in">memcpy</span>(b, a, <span class="hljs-keyword">sizeof</span>(a));
+	<span class="hljs-built_in">sort</span>(b + <span class="hljs-number">1</span>, b + n + <span class="hljs-number">1</span>);
+	len = <span class="hljs-built_in">unique</span>(b + <span class="hljs-number">1</span>, b + n + <span class="hljs-number">1</span>) - b - <span class="hljs-number">1</span>;
+	rt[<span class="hljs-number">0</span>] = <span class="hljs-built_in">build</span>(<span class="hljs-number">1</span>, len);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i ++) rt[i] = <span class="hljs-built_in">insert</span>(rt[i - <span class="hljs-number">1</span>], <span class="hljs-number">1</span>, len, <span class="hljs-built_in">lower_bound</span>(b + <span class="hljs-number">1</span>, b + len + <span class="hljs-number">1</span>, a[i]) - b);
+	<span class="hljs-keyword">while</span> (m --){
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d%d&quot;</span>, &amp;ll, &amp;rr, &amp;x);
+		<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, b[<span class="hljs-built_in">query</span>(rt[ll - <span class="hljs-number">1</span>], rt[rr], <span class="hljs-number">1</span>, len, x)]);
 	}
 }
-</code></pre>
-<h2 id="可持久化并查集">可持久化并查集</h2>
-<p>只要实现了可持久化数组，将并查集的 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>f</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">fa</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8888799999999999em;vertical-align:-0.19444em;"></span><span class="mord mathdefault" style="margin-right:0.10764em;">f</span><span class="mord mathdefault">a</span></span></span></span> 数组可持久化就是可持久化并查集了。</p>
-<p><a href="https://www.luogu.com.cn/problem/P3402">模板题</a>代码：</p>
-<pre><code class="language-cpp">#include &lt;algorithm&gt;
-#include &lt;cstdio&gt;
-struct node{
-	int l, r, v;
+</code></pre></div>
+<h2 id="h-4">可持久化并查集</h2>
+<p>只要实现了可持久化数组，将并查集的 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">fa</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">a</span></span></span></span> 数组可持久化就是可持久化并查集了。</p>
+<p><a href="https://www.luogu.com.cn/problem/P3402" target="_blank" rel="noopener">模板题</a>代码：</p>
+<div class="code-block"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre class="code-pre"><code class="hljs"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">node</span>{
+	<span class="hljs-type">int</span> l, r, v;
 };
-struct Array{
-	int n, cnt, rt[200001];
-	node tr[10000001];
-	void build(int &amp;u, int l, int r, int* a){
-		if (!u) u = ++ cnt;
-		if (l == r){
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">Array</span>{
+	<span class="hljs-type">int</span> n, cnt, rt[<span class="hljs-number">200001</span>];
+	node tr[<span class="hljs-number">10000001</span>];
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">build</span><span class="hljs-params">(<span class="hljs-type">int</span> &amp;u, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span>* a)</span></span>{
+		<span class="hljs-keyword">if</span> (!u) u = ++ cnt;
+		<span class="hljs-keyword">if</span> (l == r){
 			tr[u].v = a[l];
-			return;
+			<span class="hljs-keyword">return</span>;
 		}
-		int mid = l + r &gt;&gt; 1;
-		build(tr[u].l, l, mid, a), build(tr[u].r, mid + 1, r, a);
+		<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+		<span class="hljs-built_in">build</span>(tr[u].l, l, mid, a), <span class="hljs-built_in">build</span>(tr[u].r, mid + <span class="hljs-number">1</span>, r, a);
 	}
-	void update(int u1, int &amp;u2, int l, int r, int p, int x){
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">update</span><span class="hljs-params">(<span class="hljs-type">int</span> u1, <span class="hljs-type">int</span> &amp;u2, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> p, <span class="hljs-type">int</span> x)</span></span>{
 		u2 = ++ cnt;
-		if (l == r){
+		<span class="hljs-keyword">if</span> (l == r){
 			tr[u2].v = x;
-			return;
+			<span class="hljs-keyword">return</span>;
 		}
-		int mid = l + r &gt;&gt; 1;
-		if (p &lt;= mid) tr[u2].r = tr[u1].r, update(tr[u1].l, tr[u2].l, l, mid, p, x);
-		else tr[u2].l = tr[u1].l, update(tr[u1].r, tr[u2].r, mid + 1, r, p, x);
+		<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">if</span> (p &lt;= mid) tr[u2].r = tr[u1].r, <span class="hljs-built_in">update</span>(tr[u1].l, tr[u2].l, l, mid, p, x);
+		<span class="hljs-keyword">else</span> tr[u2].l = tr[u1].l, <span class="hljs-built_in">update</span>(tr[u1].r, tr[u2].r, mid + <span class="hljs-number">1</span>, r, p, x);
 	}
-	int query(int u, int l, int r, int p){
-		if (!u) return 0;
-		if (l == r) return tr[u].v;
-		int mid = l + r &gt;&gt; 1;
-		if (p &lt;= mid) return query(tr[u].l, l, mid, p);
-		return query(tr[u].r, mid + 1, r, p);
+	<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">query</span><span class="hljs-params">(<span class="hljs-type">int</span> u, <span class="hljs-type">int</span> l, <span class="hljs-type">int</span> r, <span class="hljs-type">int</span> p)</span></span>{
+		<span class="hljs-keyword">if</span> (!u) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+		<span class="hljs-keyword">if</span> (l == r) <span class="hljs-keyword">return</span> tr[u].v;
+		<span class="hljs-type">int</span> mid = l + r &gt;&gt; <span class="hljs-number">1</span>;
+		<span class="hljs-keyword">if</span> (p &lt;= mid) <span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(tr[u].l, l, mid, p);
+		<span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(tr[u].r, mid + <span class="hljs-number">1</span>, r, p);
 	}
-	void init(int l, int* a){n = l, build(rt[0], 1, n, a);}
-	void upd(int r1, int r2, int p, int x){update(rt[r1], rt[r2], 1, n, p, x);}
-	int get(int r1, int p){return query(rt[r1], 1, n, p);}
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">init</span><span class="hljs-params">(<span class="hljs-type">int</span> l, <span class="hljs-type">int</span>* a)</span></span>{n = l, <span class="hljs-built_in">build</span>(rt[<span class="hljs-number">0</span>], <span class="hljs-number">1</span>, n, a);}
+	<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">upd</span><span class="hljs-params">(<span class="hljs-type">int</span> r1, <span class="hljs-type">int</span> r2, <span class="hljs-type">int</span> p, <span class="hljs-type">int</span> x)</span></span>{<span class="hljs-built_in">update</span>(rt[r1], rt[r2], <span class="hljs-number">1</span>, n, p, x);}
+	<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">get</span><span class="hljs-params">(<span class="hljs-type">int</span> r1, <span class="hljs-type">int</span> p)</span></span>{<span class="hljs-keyword">return</span> <span class="hljs-built_in">query</span>(rt[r1], <span class="hljs-number">1</span>, n, p);}
 }fa, siz;
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-int n, m, _[100001], op, a, b, now;
-int getfa(int x){
-	int fax = fa.get(now - 1, x);
-	if (x == fax) return x;
-	return getfa(fax);
+<span class="hljs-type">int</span> n, m, _[<span class="hljs-number">100001</span>], op, a, b, now;
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">getfa</span><span class="hljs-params">(<span class="hljs-type">int</span> x)</span></span>{
+	<span class="hljs-type">int</span> fax = fa.<span class="hljs-built_in">get</span>(now - <span class="hljs-number">1</span>, x);
+	<span class="hljs-keyword">if</span> (x == fax) <span class="hljs-keyword">return</span> x;
+	<span class="hljs-keyword">return</span> <span class="hljs-built_in">getfa</span>(fax);
 }
-void merge(int a, int b){
-	a = getfa(a), b = getfa(b);
-	if (a == b) return;
-	int siza = siz.get(now - 1, a), sizb = siz.get(now - 1, b);
-	if (siza &lt; sizb) swap(a, b), swap(siza, sizb);
-	fa.upd(now - 1, now, b, a);
-	siz.upd(now - 1, now, a, siza + sizb);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">merge</span><span class="hljs-params">(<span class="hljs-type">int</span> a, <span class="hljs-type">int</span> b)</span></span>{
+	a = <span class="hljs-built_in">getfa</span>(a), b = <span class="hljs-built_in">getfa</span>(b);
+	<span class="hljs-keyword">if</span> (a == b) <span class="hljs-keyword">return</span>;
+	<span class="hljs-type">int</span> siza = siz.<span class="hljs-built_in">get</span>(now - <span class="hljs-number">1</span>, a), sizb = siz.<span class="hljs-built_in">get</span>(now - <span class="hljs-number">1</span>, b);
+	<span class="hljs-keyword">if</span> (siza &lt; sizb) <span class="hljs-built_in">swap</span>(a, b), <span class="hljs-built_in">swap</span>(siza, sizb);
+	fa.<span class="hljs-built_in">upd</span>(now - <span class="hljs-number">1</span>, now, b, a);
+	siz.<span class="hljs-built_in">upd</span>(now - <span class="hljs-number">1</span>, now, a, siza + sizb);
 }
-int main(){
-	scanf(&quot;%d%d&quot;, &amp;n, &amp;m);
-	for (int i = 1;i &lt;= n;i ++) _[i] = i;
-	fa.init(n, _);
-	for (int i = 1;i &lt;= n;i ++) _[i] = 1;
-	siz.init(n, _);
-	for (now = 1;now &lt;= m;now ++){
-		scanf(&quot;%d&quot;, &amp;op);
-		fa.rt[now] = fa.rt[now - 1], siz.rt[now] = siz.rt[now - 1];
-		if (op == 1) scanf(&quot;%d%d&quot;, &amp;a, &amp;b), merge(a, b);
-		else if (op == 2) scanf(&quot;%d&quot;, &amp;a), fa.rt[now] = fa.rt[a], siz.rt[now] = siz.rt[a];
-		else scanf(&quot;%d%d&quot;, &amp;a, &amp;b), printf(&quot;%d\n&quot;, getfa(a) == getfa(b));
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;n, &amp;m);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i ++) _[i] = i;
+	fa.<span class="hljs-built_in">init</span>(n, _);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i ++) _[i] = <span class="hljs-number">1</span>;
+	siz.<span class="hljs-built_in">init</span>(n, _);
+	<span class="hljs-keyword">for</span> (now = <span class="hljs-number">1</span>;now &lt;= m;now ++){
+		<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;op);
+		fa.rt[now] = fa.rt[now - <span class="hljs-number">1</span>], siz.rt[now] = siz.rt[now - <span class="hljs-number">1</span>];
+		<span class="hljs-keyword">if</span> (op == <span class="hljs-number">1</span>) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;a, &amp;b), <span class="hljs-built_in">merge</span>(a, b);
+		<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (op == <span class="hljs-number">2</span>) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;a), fa.rt[now] = fa.rt[a], siz.rt[now] = siz.rt[a];
+		<span class="hljs-keyword">else</span> <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d%d&quot;</span>, &amp;a, &amp;b), <span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d\n&quot;</span>, <span class="hljs-built_in">getfa</span>(a) == <span class="hljs-built_in">getfa</span>(b));
 	}
 }
-</code></pre>
-<h2 id="例题-2">例题</h2>
-<p><a href="https://www.luogu.com.cn/problem/P2839">[国家集训队] middle</a></p>
-<p><a href="https://www.luogu.com.cn/problem/P4587">[FJOI2016] 神秘数</a></p>
-<p><a href="https://www.luogu.com.cn/problem/P3293">[SCOI2016] 美味</a></p>
-<p><a href="https://www.luogu.com.cn/problem/P2633">Count on a tree</a></p>
-<p><a href="https://www.luogu.com.cn/problem/P3302">[SDOI2013] 森林</a></p>
-
-          </div>
-        </div>
-
-        
-          <div class="next-post">
-            <a class="purple-link" href="https://yjh965.github.io/post/mo-dui-xue-xi-bi-ji/">
-              <h3 class="post-title">
-                下一篇：莫队学习笔记
-              </h3>
-            </a>
-          </div>
-          
-      </div>
-
-      
-
-      <div class="site-footer">
-  <div class="slogan">菜</div>
-  <div class="social-container">
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-  </div>
-  Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a> | <a class="rss" href="https://yjh965.github.io/atom.xml" target="_blank">RSS</a>
-</div>
-
+</code></pre></div>
+<h2 id="h-5">例题</h2>
+<p><a href="https://www.luogu.com.cn/problem/P2839" target="_blank" rel="noopener">[国家集训队] middle</a></p>
+<p><a href="https://www.luogu.com.cn/problem/P4587" target="_blank" rel="noopener">[FJOI2016] 神秘数</a></p>
+<p><a href="https://www.luogu.com.cn/problem/P3293" target="_blank" rel="noopener">[SCOI2016] 美味</a></p>
+<p><a href="https://www.luogu.com.cn/problem/P2633" target="_blank" rel="noopener">Count on a tree</a></p>
+<p><a href="https://www.luogu.com.cn/problem/P3302" target="_blank" rel="noopener">[SDOI2013] 森林</a></p>
 
     </div>
-    <script type="application/javascript">
+  </article>
 
-hljs.initHighlightingOnLoad()
+  <nav class="post-nav" aria-label="上下篇">
+    <a class="card nav-card nav-prev" href="/post/mo-dui-xue-xi-bi-ji/"><span class="nav-dir">← 上一篇</span><span class="nav-title">莫队学习笔记</span></a>
+    <a class="card nav-card nav-next" href="/post/cdq-fen-zhi-xue-xi-bi-ji/"><span class="nav-dir">下一篇 →</span><span class="nav-title">CDQ 分治学习笔记</span></a>
+  </nav>
+</main>
 
-var app = new Vue({
-  el: '#app',
-  data: {
-    menuVisible: false,
-  },
-})
+<footer class="wrap ft">
+  <span>© 2026 菜王的 blog · 写给未来的自己</span>
+  <span><a href="/feed.xml">RSS</a> &nbsp;·&nbsp; <a href="https://github.com/YJH965" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
 
-</script>
+<!-- 桌宠入口（预留挂载点，可整块删掉） -->
+<div class="pet-slot" id="pet-slot" aria-label="桌宠入口">
+  <div class="pet-mount" id="pet-mount">
+    <div class="pet-ph" id="petPh" title="桌宠占位，点我试试">
+      <span class="pet-bubble" id="petBubble">以后这里会住一只桌宠……</span>
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="109" rx="30" ry="4" fill="#3c2d14" opacity=".08"/>
+        <path d="M31 54 L25 30 L47 40 Z" fill="#f2d9b8"/>
+        <path d="M89 54 L95 30 L73 40 Z" fill="#f2d9b8"/>
+        <path d="M34 50 L31 37 L43 42 Z" fill="#f3b99a"/>
+        <path d="M86 50 L89 37 L77 42 Z" fill="#f3b99a"/>
+        <ellipse cx="60" cy="78" rx="37" ry="31" fill="#f2d9b8"/>
+        <ellipse cx="60" cy="90" rx="23" ry="17" fill="#fdf4e6"/>
+        <circle cx="47" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="73" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="48.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <circle cx="74.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <path d="M56.5 76.5 Q 60 80 63.5 76.5" fill="none" stroke="#3d3327" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="39" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="81" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="48" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+        <ellipse cx="72" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+      </svg>
+    </div>
+  </div>
+</div>
 
-
-
-
-  </body>
+<script src="/js/main.js" defer></script>
+</body>
 </html>

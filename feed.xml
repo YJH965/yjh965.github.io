@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>菜王的 blog</title>
+  <link>https://vgtbk.qzz.io/</link>
+  <description>OI 题解、学习笔记和一些杂物。不定期更新，但每篇都认真写。</description>
+  <language>zh-CN</language>
+  <atom:link href="https://vgtbk.qzz.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+  <title>P15382 IMAWANOKIWA (Counting ver.) 题解</title>
+  <link>https://vgtbk.qzz.io/post/p15382-imawanokiwa-counting-ver-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p15382-imawanokiwa-counting-ver-ti-jie/</guid>
+  <pubDate>Sun, 22 Feb 2026 20:17:14 GMT</pubDate>
+  <category>题解</category>
+  <description>首先考虑原题咋做。考虑判断答案。、当且仅当 a 序列全为 0 时答案为 0 ；、序列 a 没有 0 时答案为 2 的个数对 2 取模的余数 +1 ；、否则，当且仅当在序列 a 为“一段 1 ， 2, 0, 2 ，</description>
+</item>
+<item>
+  <title>P15381 雨き声残響 题解</title>
+  <link>https://vgtbk.qzz.io/post/p15381-yu-kisheng-can-xiang-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p15381-yu-kisheng-can-xiang-ti-jie/</guid>
+  <pubDate>Sun, 22 Feb 2026 20:09:46 GMT</pubDate>
+  <category>题解</category>
+  <description>先不考虑结束在 (x, y) 的限制，考虑刻画合法路径的形态。可以发现，路径一定是类似以下的形式： 黄色段的情况是基本固定的，所以我们先考虑红色段和蓝色段的方案数。 红色段一定是许多“S”型拐弯拼在一起的，就像这样： 考虑设</description>
+</item>
+<item>
+  <title>P15376 神明的迷思 题解</title>
+  <link>https://vgtbk.qzz.io/post/p15376-shen-ming-de-mi-si-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p15376-shen-ming-de-mi-si-ti-jie/</guid>
+  <pubDate>Sun, 22 Feb 2026 20:08:48 GMT</pubDate>
+  <category>题解</category>
+  <description>对于一个指令序列，我们设 f(x) （ 1 x m + 1 ）表示机器人从 x 位置出发执行一轮后到达的位置。特别地，如果在执行的过程中坠落，那么 f(x) = m + 1 。那么指令序列需要满足的要求就是 f (x) m </description>
+</item>
+<item>
+  <title>[ARC213D] Minimize Inversion 题解</title>
+  <link>https://vgtbk.qzz.io/post/arc213d-minimize-inversion-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/arc213d-minimize-inversion-ti-jie/</guid>
+  <pubDate>Sun, 01 Feb 2026 09:29:44 GMT</pubDate>
+  <category>题解</category>
+  <description>首先考虑最小化逆序对数量。容易发现，对于一对 (i, j) ，它们是否产生逆序对是由 p i, p j 中更大的那个取正还是取负来决定的，与更小的那个无关。于是令 L i = j i [p j x 的位置 l 的 (L l,</description>
+</item>
+<item>
+  <title>P15013 FUN!! 题解</title>
+  <link>https://vgtbk.qzz.io/post/p15013-fun-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p15013-fun-ti-jie/</guid>
+  <pubDate>Sat, 24 Jan 2026 10:26:38 GMT</pubDate>
+  <category>题解</category>
+  <description>响起乐活！ 题意简述 给出长度为 n 的数组 a 以及非负整数 k ，你需要判断是否存在一张有向图满足以下要求：、图中有 n 个点，编号分别为 1, 2, , n ，每个点恰有一条出边（可能有自环）。、对于所有的 1</description>
+</item>
+<item>
+  <title>P15015 If 题解</title>
+  <link>https://vgtbk.qzz.io/post/p15015-if-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p15015-if-ti-jie/</guid>
+  <pubDate>Sat, 24 Jan 2026 10:26:02 GMT</pubDate>
+  <category>题解</category>
+  <description>题意简述 定义一个字符串 a 中子序列 b 的数量为满足 i, a p i = b i 的长度为 |b| ，值域为 [1, |a|] 的严格单调递增正整数序列 p 的个数。 定义一个只包含 L 、 I 、 F 、 E 四种字</description>
+</item>
+<item>
+  <title>P14510 夜里亦始终想念着你 miss 题解</title>
+  <link>https://vgtbk.qzz.io/post/p14510-ye-li-yi-shi-zhong-xiang-nian-zhao-ni-miss-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p14510-ye-li-yi-shi-zhong-xiang-nian-zhao-ni-miss-ti-jie/</guid>
+  <pubDate>Sat, 15 Nov 2025 06:11:37 GMT</pubDate>
+  <category>题解</category>
+  <description>夜もすがら君想ふ、西沢さんP / GUMI --- 首先我们对操作进行转化。这个操作可以变为，每一步可以将一个空位向左 / 向右移动两格，且不越过其他空位，也不与其他空位合并。这样的话我们的目标就是尽可能地操作空位使得它</description>
+</item>
+<item>
+  <title>基于值域预处理的快速离散对数 学习笔记</title>
+  <link>https://vgtbk.qzz.io/post/ji-yu-zhi-yu-yu-chu-li-de-kuai-su-chi-san-dui-shu-xue-xi-bi-ji/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/ji-yu-zhi-yu-yu-chu-li-de-kuai-su-chi-san-dui-shu-xue-xi-bi-ji/</guid>
+  <pubDate>Tue, 21 Oct 2025 03:45:01 GMT</pubDate>
+  <category>科技？</category>
+  <category>学习笔记</category>
+  <description>首先单次查询离散对数可以考虑 BSGS，将 g 0, g B, g 2B , g 3B , , g P / B B 插入哈希表，然后枚举 i = 0, 1, 2, , B、1 在哈希表中查询 y g -i 即可。 现在我</description>
+</item>
+<item>
+  <title>[AGC073C] Product of Max of Sum of Subtree 题解</title>
+  <link>https://vgtbk.qzz.io/post/agc073c-product-of-max-of-sum-of-subtree-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/agc073c-product-of-max-of-sum-of-subtree-ti-jie/</guid>
+  <pubDate>Tue, 30 Sep 2025 08:03:14 GMT</pubDate>
+  <category>题解</category>
+  <description>这也是我能干的出来的题吗。我们记题面中的 x u 为 h u 。 求出 h u 是一个经典的换根 DP 问题，考虑先求出 g u 表示以 1 为根时 u 子树内包含 u 的连通块的最大权值，然后再进行换根。 对于 g ，有转</description>
+</item>
+<item>
+  <title>P13969 [VKOSHP 2024] Exchange and Deletion 题解</title>
+  <link>https://vgtbk.qzz.io/post/p13969-vkoshp-2024-exchange-and-deletion-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p13969-vkoshp-2024-exchange-and-deletion-ti-jie/</guid>
+  <pubDate>Fri, 05 Sep 2025 05:18:32 GMT</pubDate>
+  <category>题解</category>
+  <description>有点东西。下面令 k 表示题面中的 n、k 。 考虑用图结构刻画操作。对于最终的删除序列，考虑将 n、j + 1 向 b j 连边。由于每个点入度与出度都 1 ，这样连出来的图形如若干个环与 k 条有向链，这些链的终</description>
+</item>
+<item>
+  <title>日 OI 第五轮 泌阳的回文串 题解</title>
+  <link>https://vgtbk.qzz.io/post/ri-oi-di-wu-lun-mi-yang-de-hui-wen-chuan-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/ri-oi-di-wu-lun-mi-yang-de-hui-wen-chuan-ti-jie/</guid>
+  <pubDate>Sat, 30 Aug 2025 04:20:05 GMT</pubDate>
+  <category>题解</category>
+  <description>这不是啥必题吗。但是为啥我场上也成啥必了呢。打表秒了全世界。 看到消 10 显然把 1 当作 ( ， 0 当作 ) ，变为一个括号串。进一步的将括号串看作折线，不停的消去峰，那么最后剩下的折线就是一个 V 形。两个折线剩下的</description>
+</item>
+<item>
+  <title>P13833「FAOI-R6」纯蓝 题解</title>
+  <link>https://vgtbk.qzz.io/post/p13833faoi-r6-chun-lan-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p13833faoi-r6-chun-lan-ti-jie/</guid>
+  <pubDate>Mon, 25 Aug 2025 10:50:18 GMT</pubDate>
+  <category>题解</category>
+  <description>挺好一个题。T4 漏了一万次情况导致没时间做这个了，赛时只写了带 做法。 考虑把最小异或和之和拆开，设 F(k) 为选出一个子集使得最小异或和 k 的方案数，那么答案即为 i = 0 F(k) 。可以发现 k 的上界是 O </description>
+</item>
+<item>
+  <title>P13688 XOR and Powerless Suffix Mode 题解</title>
+  <link>https://vgtbk.qzz.io/post/p13688-xor-and-powerless-suffix-mode-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p13688-xor-and-powerless-suffix-mode-ti-jie/</guid>
+  <pubDate>Mon, 11 Aug 2025 10:43:47 GMT</pubDate>
+  <category>题解</category>
+  <description>已被严肃卡常，呃呃。你说得对，但是我们有 考虑证明。首先把左半边改写为 0 j a 且 j b 的 j 个数。那么显然可以把 a 的低位删掉变为 a' ，使得 lowbit (a’) lowbit (b) ，这不影响答案。 </description>
+</item>
+<item>
+  <title>awtf2025D BFS-ordered Tree 题解</title>
+  <link>https://vgtbk.qzz.io/post/awtf2025d-bfs-ordered-tree-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/awtf2025d-bfs-ordered-tree-ti-jie/</guid>
+  <pubDate>Sun, 10 Aug 2025 05:21:30 GMT</pubDate>
+  <category>题解</category>
+  <description>看出了双射但是不会优化了，哦不。双射好像和官方题解根本不一样，但是最后的式子是一样的。 以下令 n = N、1 ，点的编号为 0 到 n 。那么我们对 fa i （ 1 i n ）的要求就是 0 fa i a 1 a k</description>
+</item>
+<item>
+  <title>P13497 墓碑密码 题解</title>
+  <link>https://vgtbk.qzz.io/post/p13497-mu-bei-mi-ma-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p13497-mu-bei-mi-ma-ti-jie/</guid>
+  <pubDate>Mon, 28 Jul 2025 05:01:48 GMT</pubDate>
+  <category>题解</category>
+  <description>场上被 T6 做局了，赛后单杀了来写篇题解。 由于只关心异或和，可以将非严格递增序列看作可重集。那么我们只关心 S 中每种元素出现次数的奇偶性。求出不可重集的方案数后每种数加入偶数个即可。我们求出 h i 表示大小为 i 且</description>
+</item>
+<item>
+  <title>FWT 相关的一类小技巧</title>
+  <link>https://vgtbk.qzz.io/post/fwt-xiang-guan-de-yi-lei-xiao-ji-qiao/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/fwt-xiang-guan-de-yi-lei-xiao-ji-qiao/</guid>
+  <pubDate>Fri, 13 Jun 2025 07:32:02 GMT</pubDate>
+  <category>学习笔记</category>
+  <category>科技？</category>
+  <description>黎明前的巧克力 / CF1906K Deck-Building Game 注意到原题方案数相当于选择一个异或和为 0 的子集 S 并乘上 2 |S| 的系数。那么可以列出答案柿子为： 这可以使用类似分治 NTT 的东西来做到</description>
+</item>
+<item>
+  <title>P12735 回报 题解</title>
+  <link>https://vgtbk.qzz.io/post/p12735-hui-bao-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/p12735-hui-bao-ti-jie/</guid>
+  <pubDate>Sat, 07 Jun 2025 17:59:55 GMT</pubDate>
+  <category>题解</category>
+  <description>由于某些原因，文中所有的“钦定”都被替换成了“按住”。 题目中的合法条件显然等价于，存在一个序列的分界点，使得分界点左边存在至少一个 i 个大小为 A 的置换环，右边存在至少一个大小为 B 的置换环，“存在”“至少”这些词汇</description>
+</item>
+<item>
+  <title>[PA 2025] 光滑排列 题解</title>
+  <link>https://vgtbk.qzz.io/post/pa-2025-guang-hua-pai-lie-ti-jie/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/pa-2025-guang-hua-pai-lie-ti-jie/</guid>
+  <pubDate>Thu, 29 May 2025 05:14:42 GMT</pubDate>
+  <category>题解</category>
+  <category>科技？</category>
+  <description>先考虑第一问的答案是什么。考虑对于一个长为 n 的排列，我们对于每个位置 i 求出 f i 表示以 i 结尾的 LIS 长度， g i 为以 i 开头的 LDS 长度。那么我们可以定义一个二元组序列 a ，其中 a i = </description>
+</item>
+<item>
+  <title>连通 - 点双 / 边双连通变换学习笔记</title>
+  <link>https://vgtbk.qzz.io/post/lian-tong-dian-shuang-bian-shuang-lian-tong-bian-huan-xue-xi-bi-ji/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/lian-tong-dian-shuang-bian-shuang-lian-tong-bian-huan-xue-xi-bi-ji/</guid>
+  <pubDate>Wed, 28 May 2025 08:35:05 GMT</pubDate>
+  <category>学习笔记</category>
+  <category>科技？</category>
+  <description>连通、点双 / 边双连通变换 这种思想可以帮助我们解决一类点双 / 边双连通子图计数的问题。接下来将会以一些例题举例。 点双连通生成子图计数 题如其名，给出一张 n 个点 m 条边的图，求使得这 n 个点点双连通的边的子</description>
+</item>
+<item>
+  <title>集合划分容斥学习笔记</title>
+  <link>https://vgtbk.qzz.io/post/ji-he-hua-fen-rong-chi-xue-xi-bi-ji/</link>
+  <guid isPermaLink="true">https://vgtbk.qzz.io/post/ji-he-hua-fen-rong-chi-xue-xi-bi-ji/</guid>
+  <pubDate>Wed, 28 May 2025 08:34:22 GMT</pubDate>
+  <category>学习笔记</category>
+  <category>科技？</category>
+  <description>在有些时候，当我们无法很好的刻画出一个极大物时（一个极大物可能会被划分成若干非极大物），我们也需要求出一个容斥系数 H(x) ，使得对于所有对极大物的划分方法，每个非极大物的容斥系数的乘积之和，恰好为我们所需要的系数 F(x</description>
+</item>
+</channel>
+</rss>

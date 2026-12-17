@@ -1,230 +1,174 @@
-
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[CSP-J 2021] 小熊的果篮 题解 · 菜王的 blog</title>
+<meta name="description" content="思路 容易想到，可以把每一个块看成一个整体。 由于队列先进先出的特性，可以使用队列维护块。 需要注意的是，当两个块在队列里相邻且元素相同，就可以直接合并。 然后这道题就变成了一道模拟啦！ 代码 关于时间复杂度 原本，在这种做">
+<meta name="color-scheme" content="light">
+
+<link rel="canonical" href="https://vgtbk.qzz.io/post/csp-j-2021-xiao-xiong-de-guo-lan-ti-jie/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="菜王的 blog" href="/feed.xml">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/katex/katex.min.css">
+</head>
+<body>
+
+<header class="wrap hd">
+  <a class="logo" href="/">菜王的 blog</a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/posts/">文章</a>
+    <a href="/tags/">标签</a>
+    <a href="/archives/">归档</a>
+    <a href="/about/">关于</a>
+    <a href="/search/">搜索</a>
+    <a href="/feed.xml" class="rss">RSS 订阅</a>
+  </nav>
+</header>
+
+<main class="wrap narrow">
+  <nav class="crumbs"><a href="/posts/">← 全部文章</a></nav>
+
+  <header class="post-head">
+    <div class="post-head-top">
+      <a class="cat" href="/tags/%E9%A2%98%E8%A7%A3/"><i class="dot-orange"></i>题解</a>
+      <span class="post-date">2023-04-16</span>
+    </div>
+    <h1>[CSP-J 2021] 小熊的果篮 题解</h1>
+    <div class="post-meta">
+      <span>1 分钟阅读</span>
+      <a class="tag-pill" href="/tags/%E9%A2%98%E8%A7%A3/"><i class="dot-orange"></i>题解</a>
+    </div>
+  </header>
+
+  <article class="card article">
     
-<meta charset="utf-8" >
-
-<title>[CSP-J 2021] 小熊的果篮 题解 | 菜王的 blog</title>
-<meta name="description" content="菜">
-
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
-
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
-<link rel="shortcut icon" href="https://yjh965.github.io/favicon.ico?v=1771791644414">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
-<link rel="stylesheet" href="https://yjh965.github.io/styles/main.css">
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
-<script src="https://cdn.bootcss.com/highlight.js/9.12.0/highlight.min.js"></script>
-
-
-
-  </head>
-  <body>
-    <div id="app" class="main">
-      <div class="site-header-container">
-  <div class="site-header">
-    <div class="left">
-      <a href="https://yjh965.github.io">
-        <img class="avatar" src="https://yjh965.github.io/images/avatar.png?v=1771791644414" alt="" width="32px" height="32px">
-      </a>
-      <a href="https://yjh965.github.io">
-        <h1 class="site-title">菜王的 blog</h1>
-      </a>
-    </div>
-    <div class="right">
-      <transition name="fade">
-        <i class="icon" :class="{ 'icon-close-outline': menuVisible, 'icon-menu-outline': !menuVisible }" @click="menuVisible = !menuVisible"></i>
-      </transition>
-    </div>
-  </div>
-</div>
-
-<transition name="fade">
-  <div class="menu-container" style="display: none;" v-show="menuVisible">
-    <div class="menu-list">
-      
-        
-          <a href="https://YJH965.github.io" class="menu purple-link">
-            首页
-          </a>
-        
-      
-        
-          <a href="https://YJH965.github.io/tags" class="menu purple-link">
-            标签
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://www.luogu.com.cn/user/477443" class="menu" target="_blank">
-            My Luogu
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://codeforces.com/profile/YuJiahe" class="menu" target="_blank">
-            My CodeForces
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://atcoder.jp/users/YuJiahe" class="menu" target="_blank">
-            My AtCoder
-          </a>
-        
-      
-    </div>
-  </div>
-</transition>
-
-
-      <div class="content-container">
-        <div class="post-detail">
-          
-          <h2 class="post-title">[CSP-J 2021] 小熊的果篮 题解</h2>
-          <div class="post-info post-detail-info">
-            <span><i class="icon-calendar-outline"></i> 2023-04-16</span>
-            
-              <span>
-                <i class="icon-pricetags-outline"></i>
-                
-                  <a href="https://yjh965.github.io/tag/LQ0w-t_P69/">
-                    题解
-                    
-                  </a>
-                
-              </span>
-            
-          </div>
-          <div class="post-content">
-            <h1 id="思路">思路</h1>
+    
+    <div class="prose post-content">
+      <h1 id="h-1">思路</h1>
 <p>容易想到，可以把每一个块看成一个整体。</p>
 <p>由于队列先进先出的特性，可以使用队列维护块。</p>
 <p>需要注意的是，当两个块在队列里相邻且元素相同，就可以直接合并。</p>
 <p>然后这道题就变成了一道模拟啦！</p>
-<h1 id="代码">代码</h1>
-<pre><code class="language-cpp">#include &lt;algorithm&gt;
-#include &lt;iostream&gt;
-#include &lt;cstring&gt;
-#include &lt;cstdio&gt;
-#include &lt;queue&gt;
+<h1 id="h-2">代码</h1>
+<div class="code-block"><div class="code-bar"><span class="code-lang">cpp</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre class="code-pre"><code class="hljs"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;algorithm&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;iostream&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstring&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;cstdio&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;queue&gt;</span></span>
 
-using namespace std;
+<span class="hljs-keyword">using</span> <span class="hljs-keyword">namespace</span> std;
 
-struct kuai{ // 块
-	int st, ed, th;
+<span class="hljs-keyword">struct</span> <span class="hljs-title class_">kuai</span>{ <span class="hljs-comment">// 块</span>
+	<span class="hljs-type">int</span> st, ed, th;
 }f, x, ad;
-int n, cnt, t[200002];
+<span class="hljs-type">int</span> n, cnt, t[<span class="hljs-number">200002</span>];
 queue&lt;kuai&gt; q, q2;
-bool used[200001]; // 记录是否被取出
-int main(){
-	scanf(&quot;%d&quot;, &amp;n);
-	for (int i = 1;i &lt;= n;i ++) scanf(&quot;%d&quot;, &amp;t[i]);
-	t[n + 1] = !t[n];
-	for (int i = 2, si = 1;i &lt;= n + 1;i ++){
-		if (t[i] != t[i - 1]) q.push((kuai){si, i - 1, t[i - 1]}), si = i; // 把连续一段相同的元素合成一个块
+<span class="hljs-type">bool</span> used[<span class="hljs-number">200001</span>]; <span class="hljs-comment">// 记录是否被取出</span>
+<span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span></span>{
+	<span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;n);
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">1</span>;i &lt;= n;i ++) <span class="hljs-built_in">scanf</span>(<span class="hljs-string">&quot;%d&quot;</span>, &amp;t[i]);
+	t[n + <span class="hljs-number">1</span>] = !t[n];
+	<span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">2</span>, si = <span class="hljs-number">1</span>;i &lt;= n + <span class="hljs-number">1</span>;i ++){
+		<span class="hljs-keyword">if</span> (t[i] != t[i - <span class="hljs-number">1</span>]) q.<span class="hljs-built_in">push</span>((kuai){si, i - <span class="hljs-number">1</span>, t[i - <span class="hljs-number">1</span>]}), si = i; <span class="hljs-comment">// 把连续一段相同的元素合成一个块</span>
 	}
 	cnt = n;
-	while (cnt){
-		while (q.size()){
-			f = q.front();
-			q.pop();
-			while (used[f.st] &amp;&amp; f.st &lt;= f.ed) f.st ++; // 如果已经被取了
-			if (f.st &gt; f.ed) continue;
-			printf(&quot;%d &quot;, f.st), cnt --;
-			used[f.st] = 1; // 将块的开头元素去掉并输出
-			if (f.ed == f.st) continue; // 如果这个块被取完了
+	<span class="hljs-keyword">while</span> (cnt){
+		<span class="hljs-keyword">while</span> (q.<span class="hljs-built_in">size</span>()){
+			f = q.<span class="hljs-built_in">front</span>();
+			q.<span class="hljs-built_in">pop</span>();
+			<span class="hljs-keyword">while</span> (used[f.st] &amp;&amp; f.st &lt;= f.ed) f.st ++; <span class="hljs-comment">// 如果已经被取了</span>
+			<span class="hljs-keyword">if</span> (f.st &gt; f.ed) <span class="hljs-keyword">continue</span>;
+			<span class="hljs-built_in">printf</span>(<span class="hljs-string">&quot;%d &quot;</span>, f.st), cnt --;
+			used[f.st] = <span class="hljs-number">1</span>; <span class="hljs-comment">// 将块的开头元素去掉并输出</span>
+			<span class="hljs-keyword">if</span> (f.ed == f.st) <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// 如果这个块被取完了</span>
 			f.st ++;
-			q2.push(f); // 先临时存到 q2 里进行合并
+			q2.<span class="hljs-built_in">push</span>(f); <span class="hljs-comment">// 先临时存到 q2 里进行合并</span>
 		}
-		putchar('\n');
-		while (q2.size()){
-			ad = q2.front();
-			q2.pop();
-			while (q2.size()){
-				x = q2.front();
-				if (x.th == ad.th){ // 能合并就合并
+		<span class="hljs-built_in">putchar</span>(<span class="hljs-string">&#x27;\n&#x27;</span>);
+		<span class="hljs-keyword">while</span> (q2.<span class="hljs-built_in">size</span>()){
+			ad = q2.<span class="hljs-built_in">front</span>();
+			q2.<span class="hljs-built_in">pop</span>();
+			<span class="hljs-keyword">while</span> (q2.<span class="hljs-built_in">size</span>()){
+				x = q2.<span class="hljs-built_in">front</span>();
+				<span class="hljs-keyword">if</span> (x.th == ad.th){ <span class="hljs-comment">// 能合并就合并</span>
 					ad.ed = x.ed;
-					q2.pop();
+					q2.<span class="hljs-built_in">pop</span>();
 				}
-				else break;
+				<span class="hljs-keyword">else</span> <span class="hljs-keyword">break</span>;
 			}
-			q.push(ad); // 丢回 q 里
+			q.<span class="hljs-built_in">push</span>(ad); <span class="hljs-comment">// 丢回 q 里</span>
 		}
 	}
 }
-</code></pre>
-<h1 id="关于时间复杂度">关于时间复杂度</h1>
-<p>原本，在这种做法里，每一个水果只会被删除一次，最多会删除 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.43056em;vertical-align:0em;"></span><span class="mord mathdefault">n</span></span></span></span> 次。但是，我的代码实现的可能不太好，最坏时间复杂度是 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>O</mi><mo>(</mo><mi>n</mi><msqrt><mi>n</mi></msqrt><mo>)</mo></mrow><annotation encoding="application/x-tex">O(n \sqrt n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.05028em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathdefault">n</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8002800000000001em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathdefault" style="padding-left:0.833em;">n</span></span><span style="top:-2.76028em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg width='400em' height='1.08em' viewBox='0 0 400000 1080' preserveAspectRatio='xMinYMin slice'><path d='M95,702c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,
--10,-9.5,-14c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54c44.2,-33.3,65.8,
--50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10s173,378,173,378c0.7,0,
-35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429c69,-144,104.5,-217.7,106.5,
--221c5.3,-9.3,12,-14,20,-14H400000v40H845.2724s-225.272,467,-225.272,467
-s-235,486,-235,486c-2.7,4.7,-9,7,-19,7c-6,0,-10,-1,-12,-3s-194,-422,-194,-422
-s-65,47,-65,47z M834 80H400000v40H845z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.23972em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 的，为了保留每个元素原本的位置，我使用了一个 bool 数组，对每块里的数进行类似于懒惰删除法的操作（见代码中“如果已经被取了”一行），构造 <code>00000000111111000011011000011111100000000</code> 这样的数据可以将这部分卡到移动 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>O</mi><mo>(</mo><mi>n</mi><msqrt><mi>n</mi></msqrt><mo>)</mo></mrow><annotation encoding="application/x-tex">O(n \sqrt n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.05028em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathdefault">n</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8002800000000001em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathdefault" style="padding-left:0.833em;">n</span></span><span style="top:-2.76028em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg width='400em' height='1.08em' viewBox='0 0 400000 1080' preserveAspectRatio='xMinYMin slice'><path d='M95,702c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,
--10,-9.5,-14c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54c44.2,-33.3,65.8,
--50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10s173,378,173,378c0.7,0,
-35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429c69,-144,104.5,-217.7,106.5,
--221c5.3,-9.3,12,-14,20,-14H400000v40H845.2724s-225.272,467,-225.272,467
-s-235,486,-235,486c-2.7,4.7,-9,7,-19,7c-6,0,-10,-1,-12,-3s-194,-422,-194,-422
-s-65,47,-65,47z M834 80H400000v40H845z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.23972em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 次。像这样的做法实现应该是可以做到 <span class="katex"><span class="katex-mathml"><math><semantics><mrow><mi>O</mi><mo>(</mo><mi>n</mi><mo>)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathdefault" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathdefault">n</span><span class="mclose">)</span></span></span></span> 的，如果做到了，欢迎与作者讨论实现方式。</p>
-
-          </div>
-        </div>
-
-        
-          <div class="next-post">
-            <a class="purple-link" href="https://yjh965.github.io/post/efoi-round-1-t5-ti-jie/">
-              <h3 class="post-title">
-                下一篇：EFOI Round 1 T5 题解
-              </h3>
-            </a>
-          </div>
-          
-      </div>
-
-      
-
-      <div class="site-footer">
-  <div class="slogan">菜</div>
-  <div class="social-container">
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-  </div>
-  Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a> | <a class="rss" href="https://yjh965.github.io/atom.xml" target="_blank">RSS</a>
-</div>
-
+</code></pre></div>
+<h1 id="h-3">关于时间复杂度</h1>
+<p>原本，在这种做法里，每一个水果只会被删除一次，最多会删除 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 次。但是，我的代码实现的可能不太好，最坏时间复杂度是 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \sqrt n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0503em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="padding-left:0.833em;">n</span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2397em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 的，为了保留每个元素原本的位置，我使用了一个 bool 数组，对每块里的数进行类似于懒惰删除法的操作（见代码中“如果已经被取了”一行），构造 <code>00000000111111000011011000011111100000000</code> 这样的数据可以将这部分卡到移动 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \sqrt n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0503em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="padding-left:0.833em;">n</span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2397em;"><span></span></span></span></span></span><span class="mclose">)</span></span></span></span> 次。像这样的做法实现应该是可以做到 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> 的，如果做到了，欢迎与作者讨论实现方式。</p>
 
     </div>
-    <script type="application/javascript">
+  </article>
 
-hljs.initHighlightingOnLoad()
+  <nav class="post-nav" aria-label="上下篇">
+    <a class="card nav-card nav-prev" href="/post/efoi-round-1-t5-ti-jie/"><span class="nav-dir">← 上一篇</span><span class="nav-title">EFOI Round 1 T5 题解</span></a>
+    <a class="card nav-card nav-next" href="/post/csp-j-2021-wang-luo-lian-jie-ti-jie-jia/"><span class="nav-dir">下一篇 →</span><span class="nav-title">[CSP-J 2021] 网络连接 题解（假）</span></a>
+  </nav>
+</main>
 
-var app = new Vue({
-  el: '#app',
-  data: {
-    menuVisible: false,
-  },
-})
+<footer class="wrap ft">
+  <span>© 2026 菜王的 blog · 写给未来的自己</span>
+  <span><a href="/feed.xml">RSS</a> &nbsp;·&nbsp; <a href="https://github.com/YJH965" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
 
-</script>
+<!-- 桌宠入口（预留挂载点，可整块删掉） -->
+<div class="pet-slot" id="pet-slot" aria-label="桌宠入口">
+  <div class="pet-mount" id="pet-mount">
+    <div class="pet-ph" id="petPh" title="桌宠占位，点我试试">
+      <span class="pet-bubble" id="petBubble">以后这里会住一只桌宠……</span>
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="109" rx="30" ry="4" fill="#3c2d14" opacity=".08"/>
+        <path d="M31 54 L25 30 L47 40 Z" fill="#f2d9b8"/>
+        <path d="M89 54 L95 30 L73 40 Z" fill="#f2d9b8"/>
+        <path d="M34 50 L31 37 L43 42 Z" fill="#f3b99a"/>
+        <path d="M86 50 L89 37 L77 42 Z" fill="#f3b99a"/>
+        <ellipse cx="60" cy="78" rx="37" ry="31" fill="#f2d9b8"/>
+        <ellipse cx="60" cy="90" rx="23" ry="17" fill="#fdf4e6"/>
+        <circle cx="47" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="73" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="48.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <circle cx="74.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <path d="M56.5 76.5 Q 60 80 63.5 76.5" fill="none" stroke="#3d3327" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="39" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="81" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="48" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+        <ellipse cx="72" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+      </svg>
+    </div>
+  </div>
+</div>
 
-
-
-
-  </body>
+<script src="/js/main.js" defer></script>
+</body>
 </html>

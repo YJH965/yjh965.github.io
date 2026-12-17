@@ -1,174 +1,108 @@
-
 <!DOCTYPE html>
-<html>
-  <head>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>valuable 的题 · 菜王的 blog</title>
+<meta name="description" content="分支：、valuable 的思维题)、valuable 的 DP &amp; 计数)、valuable 的数据结构)、valuable 的图论)">
+<meta name="color-scheme" content="light">
+
+<link rel="canonical" href="https://vgtbk.qzz.io/post/valuable-de-ti/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="菜王的 blog" href="/feed.xml">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/katex/katex.min.css">
+</head>
+<body>
+
+<header class="wrap hd">
+  <a class="logo" href="/">菜王的 blog</a>
+  <nav class="nav" aria-label="主导航">
+    <a href="/posts/">文章</a>
+    <a href="/tags/">标签</a>
+    <a href="/archives/">归档</a>
+    <a href="/about/">关于</a>
+    <a href="/search/">搜索</a>
+    <a href="/feed.xml" class="rss">RSS 订阅</a>
+  </nav>
+</header>
+
+<main class="wrap narrow">
+  <nav class="crumbs"><a href="/posts/">← 全部文章</a></nav>
+
+  <header class="post-head">
+    <div class="post-head-top">
+      <a class="cat" href="/tags/valuable/"><i class="dot-orange"></i>valuable</a>
+      <span class="post-date">2023-04-15</span>
+    </div>
+    <h1>valuable 的题</h1>
+    <div class="post-meta">
+      <span>1 分钟阅读</span>
+      <a class="tag-pill" href="/tags/valuable/"><i class="dot-orange"></i>valuable</a>
+    </div>
+  </header>
+
+  <article class="card article">
     
-<meta charset="utf-8" >
-
-<title>valuable 的题 | 菜王的 blog</title>
-<meta name="description" content="菜">
-
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.7.0/animate.min.css">
-
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
-<link rel="shortcut icon" href="https://yjh965.github.io/favicon.ico?v=1771791644414">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.10.0/katex.min.css">
-<link rel="stylesheet" href="https://yjh965.github.io/styles/main.css">
-
-
-
-<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
-<script src="https://cdn.bootcss.com/highlight.js/9.12.0/highlight.min.js"></script>
-
-
-
-  </head>
-  <body>
-    <div id="app" class="main">
-      <div class="site-header-container">
-  <div class="site-header">
-    <div class="left">
-      <a href="https://yjh965.github.io">
-        <img class="avatar" src="https://yjh965.github.io/images/avatar.png?v=1771791644414" alt="" width="32px" height="32px">
-      </a>
-      <a href="https://yjh965.github.io">
-        <h1 class="site-title">菜王的 blog</h1>
-      </a>
-    </div>
-    <div class="right">
-      <transition name="fade">
-        <i class="icon" :class="{ 'icon-close-outline': menuVisible, 'icon-menu-outline': !menuVisible }" @click="menuVisible = !menuVisible"></i>
-      </transition>
-    </div>
-  </div>
-</div>
-
-<transition name="fade">
-  <div class="menu-container" style="display: none;" v-show="menuVisible">
-    <div class="menu-list">
-      
-        
-          <a href="https://YJH965.github.io" class="menu purple-link">
-            首页
-          </a>
-        
-      
-        
-          <a href="https://YJH965.github.io/tags" class="menu purple-link">
-            标签
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://www.luogu.com.cn/user/477443" class="menu" target="_blank">
-            My Luogu
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://codeforces.com/profile/YuJiahe" class="menu" target="_blank">
-            My CodeForces
-          </a>
-        
-      
-        
-          <a class="menu purple-link" href="https://atcoder.jp/users/YuJiahe" class="menu" target="_blank">
-            My AtCoder
-          </a>
-        
-      
-    </div>
-  </div>
-</transition>
-
-
-      <div class="content-container">
-        <div class="post-detail">
-          
-          <h2 class="post-title">valuable 的题</h2>
-          <div class="post-info post-detail-info">
-            <span><i class="icon-calendar-outline"></i> 2023-04-15</span>
-            
-              <span>
-                <i class="icon-pricetags-outline"></i>
-                
-                  <a href="https://yjh965.github.io/tag/5NWVhKL5K0/">
-                    valuable
-                    
-                  </a>
-                
-              </span>
-            
-          </div>
-          <div class="post-content">
-            <p>分支：</p>
+    
+    <div class="prose post-content">
+      <p>分支：</p>
 <ul>
 <li>
-<p><a href="/../post/valuable-de-si-wei-ti">valuable 的思维题</a></p>
+<p><a href="/post/valuable-de-si-wei-ti/">valuable 的思维题</a>)</p>
 </li>
 <li>
-<p><a href="/../post/valuable-de-dp-and-ji-shu">valuable 的 DP &amp; 计数</a></p>
+<p><a href="/post/valuable-de-dp-and-ji-shu/">valuable 的 DP &amp; 计数</a>)</p>
 </li>
 <li>
-<p><a href="/../post/valuable-de-shu-ju-jie-gou">valuable 的数据结构</a></p>
+<p><a href="/post/valuable-de-shu-ju-jie-gou/">valuable 的数据结构</a>)</p>
 </li>
 <li>
-<p><a href="/../post/valuable-de-tu-lun">valuable 的图论</a></p>
+<p><a href="/post/valuable-de-tu-lun/">valuable 的图论</a>)</p>
 </li>
 </ul>
 
-          </div>
-        </div>
+    </div>
+  </article>
 
-        
-          <div class="next-post">
-            <a class="purple-link" href="https://yjh965.github.io/post/zhi-shi-shu/">
-              <h3 class="post-title">
-                下一篇：知识树
-              </h3>
-            </a>
-          </div>
-          
-      </div>
+  <nav class="post-nav" aria-label="上下篇">
+    <a class="card nav-card nav-prev" href="/post/zhi-shi-shu/"><span class="nav-dir">← 上一篇</span><span class="nav-title">知识树</span></a>
+    <a class="card nav-card nav-next" href="/post/valuable-de-tu-lun/"><span class="nav-dir">下一篇 →</span><span class="nav-title">valuable 的图论</span></a>
+  </nav>
+</main>
 
-      
+<footer class="wrap ft">
+  <span>© 2026 菜王的 blog · 写给未来的自己</span>
+  <span><a href="/feed.xml">RSS</a> &nbsp;·&nbsp; <a href="https://github.com/YJH965" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
 
-      <div class="site-footer">
-  <div class="slogan">菜</div>
-  <div class="social-container">
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
+<!-- 桌宠入口（预留挂载点，可整块删掉） -->
+<div class="pet-slot" id="pet-slot" aria-label="桌宠入口">
+  <div class="pet-mount" id="pet-mount">
+    <div class="pet-ph" id="petPh" title="桌宠占位，点我试试">
+      <span class="pet-bubble" id="petBubble">以后这里会住一只桌宠……</span>
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="109" rx="30" ry="4" fill="#3c2d14" opacity=".08"/>
+        <path d="M31 54 L25 30 L47 40 Z" fill="#f2d9b8"/>
+        <path d="M89 54 L95 30 L73 40 Z" fill="#f2d9b8"/>
+        <path d="M34 50 L31 37 L43 42 Z" fill="#f3b99a"/>
+        <path d="M86 50 L89 37 L77 42 Z" fill="#f3b99a"/>
+        <ellipse cx="60" cy="78" rx="37" ry="31" fill="#f2d9b8"/>
+        <ellipse cx="60" cy="90" rx="23" ry="17" fill="#fdf4e6"/>
+        <circle cx="47" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="73" cy="70" r="3.4" fill="#3d3327"/>
+        <circle cx="48.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <circle cx="74.2" cy="68.8" r="1.1" fill="#ffffff"/>
+        <path d="M56.5 76.5 Q 60 80 63.5 76.5" fill="none" stroke="#3d3327" stroke-width="1.6" stroke-linecap="round"/>
+        <ellipse cx="39" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="81" cy="79" rx="4.6" ry="2.7" fill="#f3a98c" opacity=".65"/>
+        <ellipse cx="48" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+        <ellipse cx="72" cy="103" rx="8" ry="5" fill="#eccfa9"/>
+      </svg>
+    </div>
   </div>
-  Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a> | <a class="rss" href="https://yjh965.github.io/atom.xml" target="_blank">RSS</a>
 </div>
 
-
-    </div>
-    <script type="application/javascript">
-
-hljs.initHighlightingOnLoad()
-
-var app = new Vue({
-  el: '#app',
-  data: {
-    menuVisible: false,
-  },
-})
-
-</script>
-
-
-
-
-  </body>
+<script src="/js/main.js" defer></script>
+</body>
 </html>
