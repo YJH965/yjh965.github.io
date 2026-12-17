@@ -323,14 +323,16 @@ a { color: inherit; }
 
 /* ===== 桌宠入口（右下角预留挂载点） ===== */
 .pet-slot { position: fixed; right: 20px; bottom: 16px; z-index: 40; pointer-events: none; }
-.pet-mount { width: 104px; height: 104px; display: flex; align-items: flex-end; justify-content: center; }
+.pet-mount { width: var(--pet-size, 104px); height: var(--pet-size, 104px); display: flex; align-items: flex-end; justify-content: center; }
 .pet-mount > * { pointer-events: auto; }
 .pet-ph {
   position: relative; width: 100%; height: 100%; cursor: pointer;
   display: flex; align-items: flex-end; justify-content: center;
   animation: petBob 3.4s ease-in-out infinite;
 }
-.pet-ph svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(60, 45, 20, 0.08)); }
+.pet-ph svg, .pet-ph .pet-img { width: 100%; height: 100%; display: block; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(60, 45, 20, 0.08)); }
+.pet-ph .pet-img { user-select: none; -webkit-user-drag: none; transition: transform .25s ease; }
+.pet-ph:hover .pet-img { transform: scale(1.04); }
 @keyframes petBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .pet-bubble {
   position: absolute; bottom: calc(100% + 2px); right: 0; white-space: nowrap;
@@ -386,7 +388,7 @@ a { color: inherit; }
   .arch-list li { grid-template-columns: 46px 1fr; }
   .arch-tag { display: none; }
   .about-head { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .pet-mount { width: 78px; height: 78px; }
+  .pet-mount { width: calc(var(--pet-size, 104px) * 0.75); height: calc(var(--pet-size, 104px) * 0.75); }
   .pet-bubble { max-width: 210px; white-space: normal; font-size: 11px; padding: 6px 10px; }
 }
 @media (max-width: 420px) {

@@ -29,14 +29,21 @@
   var petPh = document.getElementById('petPh');
   if (petPh) {
     var bubble = document.getElementById('petBubble');
-    var petLines = [
-      '以后这里会住一只桌宠……',
-      '它可以是小猫、小团子，或你喜欢的任何角色。',
-      '入口已留好，#pet-mount 随时等它入住。'
-    ];
+    var slot = document.getElementById('pet-slot');
+    var petCfg = {};
+    try { petCfg = JSON.parse((slot && slot.getAttribute('data-pet')) || '{}'); } catch (e) {}
+    var petLines = (petCfg.lines && petCfg.lines.length) ? petCfg.lines : ['……'];
+    var petLink = petCfg.link || '';
     var petIdx = 0;
     var petTimer = null;
     petPh.addEventListener('click', function () {
+      // 配置了链接：点击直接跳转（站外链接新开标签页）
+      if (petLink) {
+        if (/^https?:\/\//i.test(petLink)) window.open(petLink, '_blank', 'noopener');
+        else window.location.href = petLink;
+        return;
+      }
+      // 否则轮换显示台词
       petIdx = (petIdx + 1) % petLines.length;
       bubble.textContent = petLines[petIdx];
       bubble.classList.add('show');
