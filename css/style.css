@@ -14,6 +14,8 @@ body {
 a { color: inherit; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
 .wrap.narrow { max-width: 900px; }
+/* 文章阅读页：随视口自适应加宽，但设上限，避免宽屏上占满 */
+.wrap.reading { max-width: clamp(900px, 80vw, 1240px); }
 
 /* ===== 页头 ===== */
 .hd { display: flex; align-items: center; justify-content: space-between; height: 86px; }
@@ -341,6 +343,9 @@ a { color: inherit; }
 .pet-ph:hover .pet-bubble, .pet-bubble.show { opacity: 1; transform: translateY(0); }
 
 /* ===== 响应式 ===== */
+@media (min-width: 1500px) {
+  .wrap.reading .prose { font-size: 16.5px; }
+}
 @media (max-width: 860px) {
   .feat { grid-template-columns: 1fr; }
   .feat-cover { order: -1; min-height: 190px; }
