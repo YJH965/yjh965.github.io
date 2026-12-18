@@ -192,4 +192,84 @@
         metaEl.textContent = '搜索索引加载失败，请刷新重试。';
       });
   }
+
+  /* ---------- 5. 评论区（Giscus / GitHub 登录）：滚到附近再加载 ---------- */
+  var giscusMount = document.querySelector('.giscus[data-giscus]');
+  if (giscusMount) {
+    var giscusCfg = null;
+    try { giscusCfg = JSON.parse(giscusMount.getAttribute('data-giscus') || 'null'); } catch (e) { giscusCfg = null; }
+    if (giscusCfg && giscusCfg.repo && giscusCfg.repoId && giscusCfg.categoryId) {
+      (function (mount, cfg) {
+        var started = false;
+
+        function fallback(message) {
+          if (mount.getAttribute('data-failed')) return;
+          mount.setAttribute('data-failed', '1');
+          while (mount.firstChild) mount.removeChild(mount.firstChild);
+          var box = document.createElement('div');
+          box.className = 'giscus-fallback';
+          var p = document.createElement('p');
+          p.textContent = message;
+          box.appendChild(p);
+          var a = document.createElement('a');
+          a.href = 'https://github.com/' + cfg.repo + '/discussions';
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = '到 GitHub Discussions 查看讨论 ↗';
+          box.appendChild(a);
+          mount.appendChild(box);
+        }
+
+        function load() {
+          var s = document.createElement('script');
+          s.src = cfg.src || 'https://giscus.app/client.js';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          s.setAttribute('data-repo', cfg.repo);
+          s.setAttribute('data-repo-id', cfg.repoId);
+          s.setAttribute('data-category', cfg.category);
+          s.setAttribute('data-category-id', cfg.categoryId);
+          s.setAttribute('data-mapping', cfg.mapping || 'pathname');
+          s.setAttribute('data-strict', '0');
+          s.setAttribute('data-reactions-enabled', cfg.reactionsEnabled === false ? '0' : '1');
+          s.setAttribute('data-emit-metadata', '0');
+          s.setAttribute('data-input-position', cfg.inputPosition === 'bottom' ? 'bottom' : 'top');
+          s.setAttribute('data-theme', cfg.theme || 'light');
+          s.setAttribute('data-lang', cfg.lang || 'zh-CN');
+          s.setAttribute('data-loading', 'lazy');
+          s.addEventListener('error', function () {
+            fallback('评论组件加载失败，可能是网络无法访问 giscus.app。');
+          });
+          document.body.appendChild(s);
+
+          var tries = 0;
+          var timer = setInterval(function () {
+            if (mount.querySelector('iframe.giscus-frame')) { clearInterval(timer); return; }
+            tries++;
+            if (tries >= 16) {
+              clearInterval(timer);
+              if (!mount.querySelector('iframe')) fallback('评论组件没有加载出来，请检查网络后刷新重试。');
+            }
+          }, 500);
+        }
+
+        function start() {
+          if (started) return;
+          started = true;
+          load();
+        }
+
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) { io.disconnect(); start(); break; }
+            }
+          }, { rootMargin: '300px 0px' });
+          io.observe(mount);
+        } else {
+          setTimeout(start, 1200);
+        }
+      })(giscusMount, giscusCfg);
+    }
+  }
 })();
